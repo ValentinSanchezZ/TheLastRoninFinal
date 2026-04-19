@@ -1,0 +1,86 @@
+
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+
+    [SerializeField] private float MovSpeed = 4.0f;
+    [SerializeField] private float JumpForce = 10.0f;
+
+    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private CinemachineCamera freeLookCam;
+
+     [SerializeField] private InputActionReference jumpAction;
+      [SerializeField] private Rigidbody Rb;
+
+     [SerializeField] private Transform CamaraMovement;
+    Vector2 moveDirecton;
+        void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    { 
+        moveDirecton = moveAction.action.ReadValue<Vector2>();
+
+        //camara
+        float targetAngle = CamaraMovement.eulerAngles.y;
+        Quaternion targetRotation = Quaternion.Euler(0, targetAngle, 0);
+
+        transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, 10f * Time.deltaTime);
+
+        //Movimiento
+        Vector3 inputDir = new Vector3( moveDirecton.x, 0, moveDirecton.y);
+        Vector3 dir = Quaternion.Euler(0, targetAngle, 0) * inputDir;
+       
+        //dash
+        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+        {
+            Dash();
+        }
+        else
+        {
+            ResetSpeed();
+        }
+        //Jump
+        if (jumpAction.action.WasPerformedThisFrame())
+        {
+            Jump();
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        PhysicsMovement(moveDirecton);
+    }
+
+
+        void PhysicsMovement(Vector2 direction)
+    {
+        Vector3 dir = (transform.forward * direction.y) + (transform.right * direction.x);
+
+        Rb.MovePosition(transform.position + dir.normalized * MovSpeed * Time.fixedDeltaTime);
+    }
+
+    void Jump()
+    {
+        Rb.AddForce(Vector3.up * JumpForce, ForceMode.VelocityChange);
+    }
+    void Dash()
+    {
+        MovSpeed = 7.0f; 
+        freeLookCam.Lens.FieldOfView = 80.0f;
+        }
+    void ResetSpeed()
+    {
+        MovSpeed = 4.0f;
+        freeLookCam.Lens.FieldOfView = 70.0f;
+    }
+
+    
+
+    }
