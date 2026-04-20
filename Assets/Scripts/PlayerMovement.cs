@@ -20,6 +20,10 @@ public class PlayerMovement : MonoBehaviour
         void Start()
     {
         
+
+    jumpAction.action.Enable();
+
+
     }
 
     // Update is called once per frame
@@ -52,6 +56,7 @@ public class PlayerMovement : MonoBehaviour
             Jump();
         }
     }
+
 
     private void FixedUpdate()
     {
