@@ -5,6 +5,7 @@ public class CambioDeEscenario : MonoBehaviour
     [SerializeField] private Animator Transicion;
     [SerializeField] private bool Espiritual = false; 
     [SerializeField] private GameObject objetosEspiritual;
+    [SerializeField] private GameObject objetosTerrenal;
     void Start()
     {
         objetosEspiritual.SetActive(false);
@@ -24,6 +25,7 @@ public class CambioDeEscenario : MonoBehaviour
     {
         Espiritual = !Espiritual;
        objetosEspiritual.SetActive(Espiritual);
+       objetosTerrenal.SetActive(!Espiritual);
     }
 
 }

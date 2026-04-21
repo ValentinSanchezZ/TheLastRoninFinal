@@ -9,6 +9,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float MovSpeed = 4.0f;
     [SerializeField] private float JumpForce = 10.0f;
 
+    [SerializeField] private Transform groundCheck; 
+    [SerializeField] private float groundDistance = 0.4f; 
+    [SerializeField] private LayerMask groundMask;
+    private bool isGrounded;
+
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private CinemachineCamera freeLookCam;
 
@@ -19,12 +24,17 @@ public class PlayerMovement : MonoBehaviour
     Vector2 moveDirecton;
         void Start()
     {
-        
+         jumpAction.action.Enable();
+         Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false; 
     }
 
     // Update is called once per frame
     void Update()
     { 
+
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+
         moveDirecton = moveAction.action.ReadValue<Vector2>();
 
         //camara
@@ -47,7 +57,7 @@ public class PlayerMovement : MonoBehaviour
             ResetSpeed();
         }
         //Jump
-        if (jumpAction.action.WasPerformedThisFrame())
+        if (jumpAction.action.WasPerformedThisFrame() && isGrounded)
         {
             Jump();
         }
@@ -68,8 +78,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Jump()
     {
+        
         Rb.AddForce(Vector3.up * JumpForce, ForceMode.VelocityChange);
     }
+
+     
     void Dash()
     {
         MovSpeed = 7.0f; 
