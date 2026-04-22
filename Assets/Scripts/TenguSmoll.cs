@@ -1,0 +1,22 @@
+using UnityEngine;
+
+public class TenguSmoll : MonoBehaviour
+{
+    public float health = 5f;
+
+    public void TakeDamage(float damage)
+    {
+        health -= damage;
+
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        Debug.Log("TenguSmoll derrotado.");
+        Destroy(gameObject);
+    }
+}

@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     Vector2 moveDirecton;
         void Start()
     {
+
          jumpAction.action.Enable();
          Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false; 
@@ -62,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
             Jump();
         }
     }
+
 
     private void FixedUpdate()
     {
