@@ -34,8 +34,7 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     { 
 
-        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
-
+        isGrounded = Physics.Raycast(groundCheck.position, Vector3.down, groundDistance, groundMask);
         moveDirecton = moveAction.action.ReadValue<Vector2>();
 
         //camara
@@ -47,6 +46,12 @@ public class PlayerMovement : MonoBehaviour
         //Movimiento
         Vector3 inputDir = new Vector3( moveDirecton.x, 0, moveDirecton.y);
         Vector3 dir = Quaternion.Euler(0, targetAngle, 0) * inputDir;
+
+        if (moveDirecton == Vector2.zero && isGrounded)
+    {
+        
+        Rb.linearVelocity = new Vector3(0, Rb.linearVelocity.y, 0); 
+    }
        
         //dash
         if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
@@ -64,6 +69,14 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void OnDrawGizmos()
+    {
+        if (groundCheck != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawRay(groundCheck.position, Vector3.down * groundDistance);
+        }
+    }
 
     private void FixedUpdate()
     {

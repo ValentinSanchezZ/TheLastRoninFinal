@@ -2,33 +2,25 @@ using UnityEngine;
 
 public class EnemyMultiply : MonoBehaviour
 {
-    public float health = 20f;
+    public float health = 10f;
 
-    [Header("Configuración de División")]
-    public GameObject tenguSmollPrefab; 
-    private int splitCount = 5; 
-    public float spawnOffset = 0.5f; 
-
-    [Header("Referencia al jugador")]
-    public Transform player; // Asegúrate de arrastrar al Player aquí en el Inspector
-    public float lookSpeed = 5f;
-
-    private Rigidbody rb;
+    [SerializeField] private GameObject tenguSmollPrefab; 
+    [SerializeField] private int splitCount = 3; 
+    [SerializeField] private float moveSpeed = 2.2f;
+    [SerializeField] private float spawnOffset = 0.5f; 
+    [SerializeField] private Transform player; 
+    [SerializeField] private float lookSpeed = 5f;
+    [SerializeField] private Rigidbody rb;
     private bool isDead = false;
 
-    void Start()
-    {
-        rb = GetComponent<Rigidbody>();
-        // Congelar posición y rotaciones X/Z para que solo gire en Y
-        rb.constraints = RigidbodyConstraints.FreezePosition | 
-                         RigidbodyConstraints.FreezeRotationX | 
-                         RigidbodyConstraints.FreezeRotationZ;
-    }
-
+    
     void Update()
     {
-        // ESTO ES LO NUEVO:
-        // Si cambias la vida a 0 en el Inspector, el enemigo morirá solo
+       if (player != null)
+        {
+            MoverHaciaJugador();
+        }
+
         if (!isDead && health <= 0) 
         {
             Die();
@@ -44,6 +36,21 @@ public class EnemyMultiply : MonoBehaviour
         if (isDead) return;
         health -= damage;
         if (health <= 0) Die();
+    }
+    void MoverHaciaJugador()
+    {
+        
+        Vector3 direction = (player.position - transform.position).normalized;
+        
+
+        if (direction != Vector3.zero)
+        {
+            
+            transform.forward = direction;
+            
+            
+            transform.position += direction * moveSpeed * Time.deltaTime;
+        }
     }
 
     void Die()

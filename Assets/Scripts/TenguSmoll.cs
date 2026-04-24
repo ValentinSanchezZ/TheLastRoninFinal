@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class TenguSmoll : MonoBehaviour
 {
-    public float health = 1f;
-    public float moveSpeed = 4f;
+    [SerializeField] public float health = 1f;
+    [SerializeField] private float moveSpeed = 5f;
 
     [Header("Referencia (se asigna al nacer)")]
-    public Transform player; 
+    [SerializeField] public Transform player; 
 
   void Update()
     {
@@ -27,7 +27,6 @@ public class TenguSmoll : MonoBehaviour
     {
         // Dirección hacia el jugador
         Vector3 direction = (player.position - transform.position).normalized;
-        direction.y = 0; // Para que no "vuele" si el jugador salta
 
         if (direction != Vector3.zero)
         {
