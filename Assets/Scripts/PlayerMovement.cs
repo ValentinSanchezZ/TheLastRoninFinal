@@ -44,12 +44,10 @@ public class PlayerMovement : MonoBehaviour
         transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, 10f * Time.deltaTime);
 
         //Movimiento
-        Vector3 inputDir = new Vector3( moveDirecton.x, 0, moveDirecton.y);
-        Vector3 dir = Quaternion.Euler(0, targetAngle, 0) * inputDir;
+       
 
         if (moveDirecton == Vector2.zero && isGrounded)
     {
-        
         Rb.linearVelocity = new Vector3(0, Rb.linearVelocity.y, 0); 
     }
        

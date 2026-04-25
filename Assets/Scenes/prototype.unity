@@ -1218,7 +1218,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2534013, y: 0.00000006239208, z: -0.000000016343675, w: 0.9673613}
-  m_LocalPosition: {x: -27.78, y: 12.5859995, z: -0.98}
+  m_LocalPosition: {x: -27.78, y: 7.586, z: -0.98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1300,87 +1300,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
---- !u!1 &345248737
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 345248738}
-  - component: {fileID: 345248740}
-  - component: {fileID: 345248739}
-  - component: {fileID: 345248741}
-  m_Layer: 0
-  m_Name: FloorDetector
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &345248738
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 345248737}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.70710224, y: -0.0025302952, z: -0.70710224, w: 0.0025302952}
-  m_LocalPosition: {x: -0.004, y: 0.811, z: -0.059}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 561562273}
-  m_LocalEulerAnglesHint: {x: 0, y: -90, z: -179.59}
---- !u!135 &345248739
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 345248737}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.12774992
-  m_Center: {x: -0.062089458, y: -0.31016064, z: 0}
---- !u!33 &345248740
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 345248737}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &345248741
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 345248737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17bdfb4d2de0466469fa878bb9680598, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  distancia: -1.11
-  capaSuelo:
-    serializedVersion: 2
-    m_Bits: 64
-  colorRayo: {r: 1, g: 0, b: 0, a: 1}
-  estaEnSuelo: 0
 --- !u!1 &394210342
 GameObject:
   m_ObjectHideFlags: 0
@@ -3730,7 +3649,7 @@ Rigidbody:
   m_GameObject: {fileID: 561562269}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
+  m_Drag: 1
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -3762,8 +3681,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   MovSpeed: 4
   JumpForce: 7.5
-  groundCheck: {fileID: 345248738}
-  groundDistance: 1
+  groundCheck: {fileID: 237683097}
+  groundDistance: 1.36
   groundMask:
     serializedVersion: 2
     m_Bits: 64
@@ -8655,13 +8574,13 @@ MonoBehaviour:
   dialoguePanel: {fileID: 1175803350}
   dialogueText: {fileID: 992790956}
   dialogueLines:
-  - Hola mi nombre es Erunando y voy a ser tu guia en esta aventura
-  - Me gustaria poder decirte mas cosas pero la verdad que todavia no me programaron
-    para eso...
-  - De cualquier forma, cada semana sere YO el encargado de decir los nuevos cambios
-    que hay, por esta semana intenta entrar a esta casa de aca.
+  - Hola mi nombre es Erunando y voy a ser tu guia espiritual en esta aventura
+  - Me gustaria poder decirte mas cosas sobre mi pero eso seria spoiler, y no nos
+    gusta eso
+  - De cualquier forma, cada semana sere el engargado de dar alguna tarea para probar
+    nuevas mecanicas, por ahora entra a esta cubo de aqui.
   dialogueLinesExtra:
-  - "\xBFPoruque volves a hablar conmigo? No es como si te pudiera decir algo mas"
+  - "\xBFPorque volves a hablar conmigo? No es como si te pudiera decir algo mas"
   IsPlayerRanger: 0
   dialogueStart: 0
   primeraVezTerminada: 0
@@ -11291,7 +11210,7 @@ Transform:
   m_GameObject: {fileID: 1955896851}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2534013, y: 0.00000006099518, z: -0.000000011010949, w: 0.9673613}
-  m_LocalPosition: {x: -27.78, y: 12.5859995, z: -0.98}
+  m_LocalPosition: {x: -27.78, y: 7.586, z: -0.98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11765,7 +11684,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.12
+      value: 4.12
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11810,9 +11729,6 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 345248738}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 237683097}

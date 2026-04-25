@@ -14,6 +14,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/prototype.unity
     guid: aac0a6f8d73e77143b5f4a51014398da
+  - enabled: 1
+    path: Assets/Scenes/ElegirLugar.unity
+    guid: ba0730b508e67d84aacfe4dd93287094
+  - enabled: 1
+    path: Assets/Scenes/Nivel1.unity
+    guid: 067ab75fdfca5604fb4a3b787e2f7b2f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: b562cceca378e6d4ea056e8f142bade4, type: 2}
