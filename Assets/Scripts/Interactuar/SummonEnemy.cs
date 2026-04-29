@@ -1,23 +1,28 @@
 using UnityEngine;
+using TMPro;
 
-public class InteractTengu : MonoBehaviour
+public class SummonEnemy : MonoBehaviour
 {
-    [SerializeField] private GameObject enemy;
     [SerializeField] bool IsPlayerRanger;
-        void Update()
+    [SerializeField] private GameObject Enemy;
+    [SerializeField] private Transform puntoAparicion;
+    
+    void Update()
     {
         if (IsPlayerRanger && Input.GetKeyDown(KeyCode.F))
         {
-            enemy.SetActive(true);
+            
         }
+        
     }
-
     private void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
             IsPlayerRanger = true;
+            
         }
+
     }
 
     private void OnTriggerExit(Collider collision)
@@ -29,4 +34,3 @@ public class InteractTengu : MonoBehaviour
         }
     }
 }
-

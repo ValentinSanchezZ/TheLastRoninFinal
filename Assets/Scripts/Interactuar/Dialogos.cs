@@ -6,6 +6,8 @@ public class Dialogos : MonoBehaviour
 {
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
+
+    
     [SerializeField, TextArea(5, 7)] private string[] dialogueLines;
     [SerializeField, TextArea(5, 7)] private string[] dialogueLinesExtra;
     [SerializeField] bool IsPlayerRanger;
@@ -16,7 +18,7 @@ public class Dialogos : MonoBehaviour
 
     void Update()
     {
-        // CAMBIO: El input ahora detecta ambas situaciones de forma fluida
+
         if (IsPlayerRanger && Input.GetKeyDown(KeyCode.F))
         {
             if (!primeraVezTerminada)
@@ -30,7 +32,7 @@ public class Dialogos : MonoBehaviour
                     NextDialogueLine();
                 }
             }
-            else // Si ya terminó la primera vez, entra aquí siempre
+            else 
             {
                 if (!dialogueStart)
                 {
@@ -105,10 +107,9 @@ public class Dialogos : MonoBehaviour
         }
         else
         {
-            // CAMBIO: Ahora sí reseteamos y cerramos el panel para los extras
             dialogueStart = false;
             dialoguePanel.SetActive(false);
-            LineIndex = 0; // Importante para que la próxima vez empiece desde la frase 0
+            LineIndex = 0;
         }
     }
 
@@ -118,6 +119,7 @@ public class Dialogos : MonoBehaviour
         {
             IsPlayerRanger = true;
         }
+
     }
 
     private void OnTriggerExit(Collider collision)
@@ -125,10 +127,10 @@ public class Dialogos : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             IsPlayerRanger = false;
-            // OPCIONAL: Cerrar el diálogo si el jugador se aleja caminando
             dialogueStart = false;
             dialoguePanel.SetActive(false);
-            StopAllCoroutines(); 
+            StopAllCoroutines();
+            
         }
     }
 }
