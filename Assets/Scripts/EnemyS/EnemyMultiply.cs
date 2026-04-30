@@ -8,15 +8,24 @@ public class EnemyMultiply : MonoBehaviour
     [SerializeField] private int splitCount = 3; 
     [SerializeField] private float moveSpeed = 2.2f;
     [SerializeField] private float spawnOffset = 0.5f; 
-    [SerializeField] private Transform player; 
+    [SerializeField] private Transform target; 
     [SerializeField] private float lookSpeed = 5f;
     [SerializeField] private Rigidbody rb;
     private bool isDead = false;
 
+       void Start()
+{
     
+    GameObject player = GameObject.FindWithTag("Player");
+    
+    if (player != null) 
+    {
+        target = player.transform;
+    }
+}
     void Update()
     {
-       if (player != null)
+       if (target != null)
         {
             MoverHaciaJugador();
         }
@@ -40,7 +49,7 @@ public class EnemyMultiply : MonoBehaviour
     void MoverHaciaJugador()
     {
         
-        Vector3 direction = (player.position - transform.position).normalized;
+        Vector3 direction = (target.position - transform.position).normalized;
         
 
         if (direction != Vector3.zero)
@@ -78,7 +87,7 @@ public class EnemyMultiply : MonoBehaviour
             TenguSmoll smollScript = newEnemy.GetComponent<TenguSmoll>();
             if (smollScript != null)
             {
-                smollScript.player = this.player; // Le pasa el Transform del jugador
+                smollScript.player = this.target; // Le pasa el Transform del jugador
                 smollScript.health = 1f;         // Le pone 1 de vida
             }
         }
@@ -86,8 +95,8 @@ public class EnemyMultiply : MonoBehaviour
 
     void LookAtPlayer()
     {
-        if (player == null) return;
-        Vector3 direction = (player.position - transform.position).normalized;
+        if (target == null) return;
+        Vector3 direction = (target.position - transform.position).normalized;
         direction.y = 0;
         if (direction != Vector3.zero)
         {

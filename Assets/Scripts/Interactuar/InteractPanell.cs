@@ -8,7 +8,6 @@ public class InteractPanell : MonoBehaviour
     [SerializeField] private bool interactPanelBool;
     [SerializeField] private TMP_Text interactText;
     [SerializeField, TextArea(3, 3)] private string[] interactLines;
-    [SerializeField] bool IsPlayerRanger;
 
     // Update is called once per frame
     void Update()
@@ -28,7 +27,13 @@ public class InteractPanell : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Interact"))
         {
-            IsPlayerRanger = true;
+
+            Interactuable scriptDelObjeto = collision.gameObject.GetComponent<Interactuable>();
+            if (scriptDelObjeto != null)
+            {
+                interactText.text = scriptDelObjeto.GetTexto();
+            }
+
             interactPanelBool = true;
 
             if (interactLines.Length > 0)
@@ -44,7 +49,6 @@ public class InteractPanell : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Interact"))
         {
-            IsPlayerRanger = false;
             interactPanelBool = false;
             
         }

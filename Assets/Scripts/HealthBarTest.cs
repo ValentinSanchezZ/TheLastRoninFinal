@@ -23,7 +23,7 @@ public class HealthBarTest : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            TakeDamage(testAmount);
+            TakeDamagePlayer(testAmount);
         }
 
         if (Input.GetKeyDown(KeyCode.Z))
@@ -32,7 +32,7 @@ public class HealthBarTest : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamagePlayer(float amount)
     {
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
@@ -64,6 +64,6 @@ public class HealthBarTest : MonoBehaviour
 
     private void Die()
     {
-        Debug.Log("El jugador murió");
+        Debug.Log("El jugador muriï¿½");
     }
 }

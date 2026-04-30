@@ -7,11 +7,12 @@ public class SummonEnemy : MonoBehaviour
     [SerializeField] private GameObject Enemy;
     [SerializeField] private Transform puntoAparicion;
     
+    
     void Update()
     {
         if (IsPlayerRanger && Input.GetKeyDown(KeyCode.F))
         {
-            
+            Instantiate(Enemy, puntoAparicion.position, puntoAparicion.rotation);
         }
         
     }
