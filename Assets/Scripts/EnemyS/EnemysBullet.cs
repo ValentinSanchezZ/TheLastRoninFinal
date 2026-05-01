@@ -25,7 +25,6 @@ public class EnemysBullet : MonoBehaviour
         {
             other.SendMessage("TakeDamagePlayer", damageEnemy, SendMessageOptions.DontRequireReceiver);
             Destroy(gameObject);
-            UnityEngine.Debug.Log("Daño player");
         }   
    
         if (other.CompareTag("world"))

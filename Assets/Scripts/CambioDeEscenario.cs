@@ -6,26 +6,45 @@ public class CambioDeEscenario : MonoBehaviour
     [SerializeField] private bool Espiritual = false; 
     [SerializeField] private GameObject objetosEspiritual;
     [SerializeField] private GameObject objetosTerrenal;
+
     void Start()
     {
-        objetosEspiritual.SetActive(false);
+        // Al inicio, el mundo espiritual está oculto pero "vivo"
+        SetEstadoFisicoYVisual(objetosEspiritual, false);
+        SetEstadoFisicoYVisual(objetosTerrenal, true);
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
             Transicion.SetTrigger("IniciarTransicion");
         }
-        
     }
 
     public void CambioMundo()
     {
         Espiritual = !Espiritual;
-       objetosEspiritual.SetActive(Espiritual);
-       objetosTerrenal.SetActive(!Espiritual);
+        SetEstadoFisicoYVisual(objetosEspiritual, Espiritual);
+        SetEstadoFisicoYVisual(objetosTerrenal, !Espiritual);
     }
 
+    private void SetEstadoFisicoYVisual(GameObject padre, bool estado)
+    {
+        // Apaga/Enciende los visuales
+        MeshRenderer[] mallas = padre.GetComponentsInChildren<MeshRenderer>();
+        foreach (MeshRenderer m in mallas)
+        {
+            if (m.CompareTag("Player")) continue;
+            m.enabled = estado;
+        }
+
+        // Apaga/Enciende las colisiones
+        Collider[] colisiones = padre.GetComponentsInChildren<Collider>();
+        foreach (Collider c in colisiones)
+        {
+            if (c.CompareTag("Player")) continue;
+            c.enabled = estado;
+        }
+    }
 }

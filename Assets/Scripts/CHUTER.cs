@@ -5,8 +5,9 @@ public class CHUTER : MonoBehaviour
     [Header("Referencias")]
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] private CamaraRaycast camRay;
 
-    [Header("Configuración")]
+    [Header("Datos")]
     [SerializeField] private float shootForce = 20f;
     [SerializeField] private float fireRate = 0.2f;
 
@@ -22,21 +23,21 @@ public class CHUTER : MonoBehaviour
 
     private void Shoot()
     {
-        if (Time.time < lastShootTime + fireRate) return;
-
         lastShootTime = Time.time;
 
-        GameObject projectile = Instantiate(
-            projectilePrefab,
-            firePoint.position,
-            firePoint.rotation
-        );
+    Vector3 direction = (camRay.hitPoint - firePoint.position).normalized;
 
-        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+    GameObject projectile = Instantiate(
+        projectilePrefab,
+        firePoint.position,
+        Quaternion.LookRotation(direction) 
+    );
 
-        if (rb != null)
-        {
-            rb.linearVelocity = firePoint.forward * shootForce;
-        }
+    Rigidbody rb = projectile.GetComponent<Rigidbody>();
+
+    if (rb != null)
+    {
+        rb.linearVelocity = direction * shootForce;
+    }
     }
 }
