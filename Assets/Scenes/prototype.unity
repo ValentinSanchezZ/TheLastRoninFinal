@@ -1893,7 +1893,7 @@ MonoBehaviour:
   hitPoint: {x: 0, y: 0, z: 0}
   layerMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 255
   debugRayDistance: 100
   RayCheck: {fileID: 1305334753}
 --- !u!43 &337097761

@@ -9,25 +9,19 @@ public class CamaraRaycast : MonoBehaviour
 
     void Update()
     {
-        Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        RaycastHit hit;
+        Ray ray = new Ray(RayCheck.position, RayCheck.forward); 
+    RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, Mathf.Infinity, layerMask))
-        {
-            hitPoint = hit.point;
-            
-            
-            Debug.DrawLine(ray.origin, hitPoint, Color.red);
-            
-            Debug.DrawRay(hitPoint, Vector3.up * 0.5f, Color.green); 
-        }
-        else
-        {
-            hitPoint = ray.GetPoint(debugRayDistance);
-            
-          
-            Debug.DrawRay(ray.origin, ray.direction * debugRayDistance, Color.yellow);
-        }
+    if (Physics.Raycast(ray, out hit, Mathf.Infinity, layerMask))
+    {
+        hitPoint = hit.point;
+        Debug.DrawLine(ray.origin, hitPoint, Color.red);
+    }
+    else
+    {
+        hitPoint = ray.GetPoint(debugRayDistance);
+        Debug.DrawRay(ray.origin, ray.direction * debugRayDistance, Color.yellow);
+    }
         
     }
     private void OnDrawGizmos()
@@ -35,7 +29,7 @@ public class CamaraRaycast : MonoBehaviour
         if (RayCheck != null)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawRay(RayCheck.position, Vector3.down * debugRayDistance);
+            Gizmos.DrawRay(RayCheck.position, RayCheck.forward * debugRayDistance);
         }
     }
 }
