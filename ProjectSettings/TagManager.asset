@@ -7,6 +7,8 @@ TagManager:
   - world
   - Enemy
   - Interact
+  - pinchos
+  - Pinchos
   layers:
   - Default
   - TransparentFX

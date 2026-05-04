@@ -4,63 +4,74 @@ using System.Collections;
 public class EnemigoOjosPro : MonoBehaviour
 {
     private GameObject player; 
-    private MonoBehaviour manager;
+    private PlayerMovement playerMov; 
     private bool mirandoFijo = false;
     private Animator anim;
+
+    [Header("Ajustes de Tiempo")]
+    public float tiempoBusqueda = 2f;
+    public float tiempoParalisis = 3f;
+    public float velocidadGiro = 10f;
 
     public void Configurar(GameObject p, MonoBehaviour m)
     {
         player = p;
-        manager = m;
-        anim = GetComponent<Animator>();
+        // Buscamos el script de movimiento en el jugador
+        if (player != null) playerMov = player.GetComponentInChildren<PlayerMovement>();
+        
+        anim = GetComponentInChildren<Animator>(); // El animator suele estar en el modelo hijo
         StartCoroutine(SecuenciaEnemigo());
     }
 
     void Update()
     {
-        // Si el enemigo está en la fase de "mirar fijo", rotará hacia el jugador
         if (mirandoFijo && player != null)
         {
-            Vector3 posicionMirada = player.transform.position;
-            posicionMirada.y = transform.position.y; // Evita que el enemigo se incline hacia arriba/abajo
-            transform.LookAt(posicionMirada);
+            // Rotación suave hacia el jugador
+            Vector3 direccion = player.transform.position - transform.position;
+            direccion.y = 0; 
+            
+            if (direccion != Vector3.zero)
+            {
+                Quaternion rotacionObjetivo = Quaternion.LookRotation(direccion);
+                transform.rotation = Quaternion.Slerp(transform.rotation, rotacionObjetivo, Time.deltaTime * velocidadGiro);
+            }
         }
     }
 
     IEnumerator SecuenciaEnemigo()
     {
-        // 1. El enemigo aparece y hace su animación normal (2 segundos)
-        Debug.Log("Enemigo buscando...");
-        yield return new WaitForSeconds(2f);
+        // 1. Espera inicial (El monstruo se prepara)
+        yield return new WaitForSeconds(tiempoBusqueda);
 
-        // 2. MOMENTO DEL CONGELAMIENTO
-        Debug.Log("¡TE VIO! Mirada fija.");
-        
-        // Pausamos la animación para que se quede en esa pose
-        if (anim != null) anim.speed = 0; 
-        
-        // Activamos la rotación forzada hacia el jugador (Update)
+        // 2. ACTIVAR PARÁLISIS
+        Debug.Log("<color=red>¡EL MONSTRUO TE ESTÁ MIRANDO!</color>");
         mirandoFijo = true; 
+        
+        // Pausamos la animación del monstruo para que se quede con el ojo abierto
+        if (anim != null) anim.speed = 0; 
 
-        // Congelamos al jugador
-        if (player != null) 
+        if (playerMov != null) 
         {
-            player.SendMessage("AlternarControl", false, SendMessageOptions.DontRequireReceiver);
+            playerMov.AlternarControl(false); // Llamamos a la función del Player
         }
 
-        // 3. Se queda mirando fijo por 3 segundos (sin moverse, solo rotando los ojos/cuerpo)
-        yield return new WaitForSeconds(3f);
+        // 3. Duración del efecto
+        yield return new WaitForSeconds(tiempoParalisis);
 
-        // 4. El jugador se libera
+        // 4. LIBERAR JUGADOR
+        Debug.Log("<color=green>Libre...</color>");
         mirandoFijo = false;
-        if (player != null) 
+        
+        if (anim != null) anim.speed = 1; // Reanuda la animación
+
+        if (playerMov != null) 
         {
-            player.SendMessage("AlternarControl", true, SendMessageOptions.DontRequireReceiver);
+            playerMov.AlternarControl(true); // Devuelve el control
         }
         
-        Debug.Log("Jugador libre.");
-
-        // 5. El enemigo desaparece
+        // 5. Finalizar (Desaparece después de un momento)
+        yield return new WaitForSeconds(1f);
         Destroy(gameObject);
     }
 }
