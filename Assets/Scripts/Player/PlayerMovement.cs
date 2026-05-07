@@ -31,6 +31,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform CamaraMovement;
     Vector2 moveDirecton;
 
+    [Header("Knockback de daño")]
+    [SerializeField] private float knockbackForce = 8f;
+    [SerializeField] private float knockbackDuration = 0.2f;
+    [SerializeField] private bool isKnocked;
+    [SerializeField] private float knockbackTimer;
+
     void Start()
     {
         jumpAction.action.Enable();
@@ -70,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
         
 
         // Reset de velocidad horizontal si no hay input
-        if (moveDirecton == Vector2.zero && (isGrounded || onPlatform))
+        if (!isKnocked && moveDirecton == Vector2.zero && (isGrounded || onPlatform))
         {
             Rb.linearVelocity = new Vector3(0, Rb.linearVelocity.y, 0); 
         }
@@ -82,6 +88,17 @@ public class PlayerMovement : MonoBehaviour
         if (_playerController.puedeSaltar && jumpAction.action.WasPerformedThisFrame() && (isGrounded || onPlatform))
         {
             Jump();
+        }
+
+        //el knockback 
+        if (isKnocked)
+        {
+            knockbackTimer -= Time.deltaTime;
+
+            if (knockbackTimer <= 0)
+            {
+                isKnocked = false;
+            }
         }
     }
     private void RotarCamara()
@@ -99,7 +116,10 @@ public class PlayerMovement : MonoBehaviour
         Rb.linearVelocity = new Vector3(0, Rb.linearVelocity.y, 0);
         return; 
     }
-        PhysicsMovement(moveDirecton);
+        if (!isKnocked)
+        {
+            PhysicsMovement(moveDirecton);
+        }
     }
 
     void PhysicsMovement(Vector2 direction)
@@ -135,5 +155,17 @@ public class PlayerMovement : MonoBehaviour
             Gizmos.color = Color.red;
             Gizmos.DrawRay(groundCheck.position, Vector3.down * groundDistance);
         }
+    }
+
+     public void ApplyKnockback(Vector3 enemyPosition)
+    {
+        isKnocked = true;
+        knockbackTimer = knockbackDuration;
+
+        Vector3 direction = (transform.position - enemyPosition).normalized;
+
+        direction.y = 0;
+
+        Rb.linearVelocity = direction * knockbackForce;
     }
 }

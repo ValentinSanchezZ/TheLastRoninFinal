@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class HealthBarTest : MonoBehaviour
 {
@@ -13,18 +14,24 @@ public class HealthBarTest : MonoBehaviour
     [Header("Test")]
     [SerializeField] private float testAmount = 10f;
 
+    [Header("Damage Red Player")]
+    [SerializeField] private SkinnedMeshRenderer playerRenderer;
+    [SerializeField] private Color damageColor = Color.red;
+    [SerializeField] private Color originalColor;
+    [SerializeField] private PlayerMovement playerMovement;
     private void Start()
     {
         currentHealth = maxHealth;
         UpdateHealthBar();
+        //para el rojo
+        playerMovement = GetComponent<PlayerMovement>();
+        playerRenderer.material = new Material(playerRenderer.material);
+        originalColor = playerRenderer.material.color;
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            TakeDamagePlayer(testAmount);
-        }
+       
 
         if (Input.GetKeyDown(KeyCode.Z))
         {
@@ -32,12 +39,17 @@ public class HealthBarTest : MonoBehaviour
         }
     }
 
-    public void TakeDamagePlayer(float amount)
+    public void TakeDamagePlayer(float amount, Vector3 enemyPosition)
     {
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
 
         UpdateHealthBar();
+        // Knockback
+        playerMovement.ApplyKnockback(enemyPosition);
+
+        // Flash rojo
+        StartCoroutine(DamageFlash());
 
         if (currentHealth <= 0)
         {
@@ -60,6 +72,14 @@ public class HealthBarTest : MonoBehaviour
             healthSlider.maxValue = maxHealth;
             healthSlider.value = currentHealth;
         }
+    }
+    IEnumerator DamageFlash()
+    {
+        playerRenderer.material.color = damageColor;
+
+        yield return new WaitForSeconds(0.5f);
+
+        playerRenderer.material.color = originalColor;
     }
 
     private void Die()

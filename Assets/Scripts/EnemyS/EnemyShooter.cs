@@ -17,7 +17,7 @@ public class EnemyShooter : MonoBehaviour
     
     if (player != null) 
     {
-        target = player.transform;
+        target = player.transform.Find("TargetPoint");
     }
 }
     

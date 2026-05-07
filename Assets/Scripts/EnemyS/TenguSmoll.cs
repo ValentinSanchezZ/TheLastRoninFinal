@@ -4,6 +4,7 @@ public class TenguSmoll : MonoBehaviour
 {
     [SerializeField] public float health = 1f;
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float damageEnemy = 5f;
 
     [Header("Referencia (se asigna al nacer)")]
     [SerializeField] public Transform player; 
@@ -46,5 +47,17 @@ public class TenguSmoll : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+     private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            HealthBarTest health = other.GetComponent<HealthBarTest>();
+
+        if (health != null)
+        {
+            health.TakeDamagePlayer(damageEnemy, transform.position);
+        }
+        }  
     }
 }

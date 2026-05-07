@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemysBullet : MonoBehaviour
 {
     [SerializeField] private float speed = 15f;
-    [SerializeField] private float damageEnemy = 2f;
+    [SerializeField] private float damageEnemy = 5f;
     
     private Vector3 moveDirection;
 
@@ -23,8 +23,13 @@ public class EnemysBullet : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            other.SendMessage("TakeDamagePlayer", damageEnemy, SendMessageOptions.DontRequireReceiver);
+            HealthBarTest health = other.GetComponent<HealthBarTest>();
             Destroy(gameObject);
+
+        if (health != null)
+        {
+            health.TakeDamagePlayer(damageEnemy, transform.position);
+        }
         }   
    
         if (other.CompareTag("world"))

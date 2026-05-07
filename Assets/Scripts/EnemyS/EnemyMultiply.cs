@@ -12,6 +12,7 @@ public class EnemyMultiply : MonoBehaviour
     [SerializeField] private float lookSpeed = 5f;
     [SerializeField] private Rigidbody rb;
     private bool isDead = false;
+    [SerializeField] private float damageEnemy = 15f;
 
        void Start()
 {
@@ -103,5 +104,17 @@ public class EnemyMultiply : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, lookSpeed * Time.deltaTime);
         }
+    }
+     private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            HealthBarTest health = other.GetComponent<HealthBarTest>();
+
+        if (health != null)
+        {
+            health.TakeDamagePlayer(damageEnemy, transform.position);
+        }
+        }  
     }
 }

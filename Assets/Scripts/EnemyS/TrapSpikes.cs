@@ -10,7 +10,12 @@ public class TrapSpikes : MonoBehaviour
     {
         if (other.CompareTag("Player") && other is CapsuleCollider)
         {
-            other.SendMessage("TakeDamagePlayer", damageTrap, SendMessageOptions.DontRequireReceiver);
+            HealthBarTest health = other.GetComponent<HealthBarTest>();
+
+        if (health != null)
+        {
+            health.TakeDamagePlayer(damageTrap, transform.position);
+        }
            
         }   
     }
