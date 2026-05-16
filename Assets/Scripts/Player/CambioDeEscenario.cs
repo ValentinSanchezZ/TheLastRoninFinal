@@ -12,6 +12,7 @@ public class CambioDeEscenario : MonoBehaviour
     [SerializeField] private Color colorEspiritual = new Color(0.5f, 0f, 1f); // Morado galaxia
     [SerializeField] private Material skyboxTerrenal;
     [SerializeField] private Material skyboxEspiritual;
+    [SerializeField] private PlayerController _playerController;
 
     void Start()
     {
@@ -22,7 +23,7 @@ public class CambioDeEscenario : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (_playerController.puedeCambiarMundo && Input.GetKeyDown(KeyCode.E))
         {
             Transicion.SetTrigger("IniciarTransicion");
         }

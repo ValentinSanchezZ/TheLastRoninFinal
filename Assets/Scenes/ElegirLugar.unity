@@ -706,7 +706,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 556e3dddbc3527e479ecb0bc93bdb7aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Nivel1
+  sceneName: Nivel
 --- !u!1 &1622699611
 GameObject:
   m_ObjectHideFlags: 0

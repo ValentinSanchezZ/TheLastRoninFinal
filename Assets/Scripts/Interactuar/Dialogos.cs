@@ -6,6 +6,7 @@ public class Dialogos : MonoBehaviour
 {
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
+    [SerializeField] private PlayerController player;
 
     
     [SerializeField, TextArea(5, 7)] private string[] dialogueLines;
@@ -51,6 +52,7 @@ public class Dialogos : MonoBehaviour
         dialogueStart = true;
         dialoguePanel.SetActive(true);
         LineIndex = 0;
+        player.SetParalisisDialogo(true);
         StartCoroutine(ShowLine());
     }
 
@@ -60,6 +62,7 @@ public class Dialogos : MonoBehaviour
         dialoguePanel.SetActive(true);
         LineIndex = 0;
         StartCoroutine(ShowLineExtras());
+        player.SetParalisisDialogo(true);
     }
 
     private void NextDialogueLine()
@@ -75,6 +78,7 @@ public class Dialogos : MonoBehaviour
             dialoguePanel.SetActive(false);
             primeraVezTerminada = true;
             LineIndex = 0;
+            player.SetParalisisDialogo(false);
         }
     }
 
@@ -110,6 +114,7 @@ public class Dialogos : MonoBehaviour
             dialogueStart = false;
             dialoguePanel.SetActive(false);
             LineIndex = 0;
+            player.SetParalisisDialogo(false);
         }
     }
 

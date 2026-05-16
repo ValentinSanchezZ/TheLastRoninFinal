@@ -82,7 +82,7 @@ public class PlayerMovement : MonoBehaviour
         }
         
         // Dash e Inputs
-        if (Input.GetKey(KeyCode.LeftShift)) Dash();
+        if (_playerController.desbloqueoDash && Input.GetKey(KeyCode.LeftShift)) Dash();
         else ResetSpeed();
 
         if (_playerController.puedeSaltar && jumpAction.action.WasPerformedThisFrame() && (isGrounded || onPlatform))
@@ -138,7 +138,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Dash()
     {
-        MovSpeed = 7.0f; 
+        MovSpeed = 9.0f; 
         freeLookCam.Lens.FieldOfView = 80.0f;
     }
 

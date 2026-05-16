@@ -2117,7 +2117,7 @@ MonoBehaviour:
   layerMask:
     serializedVersion: 2
     m_Bits: 255
-  debugRayDistance: 100
+  debugRayDistance: 15
   RayCheck: {fileID: 1305334753}
 --- !u!43 &337097761
 Mesh:
