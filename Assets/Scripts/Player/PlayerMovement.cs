@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float JumpForce = 10.0f;
     [SerializeField] private Rigidbody Rb;
     [SerializeField] private PlayerController _playerController;
+    [SerializeField] private Animator _animator;
 
     [Header("Configuracion de Salto")]
     [SerializeField] private Transform groundCheck; 
@@ -112,10 +113,12 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         if (!_playerController.puedeMoverse)
-    {
+    {_animator.SetBool("iswalking", false);
         Rb.linearVelocity = new Vector3(0, Rb.linearVelocity.y, 0);
         return; 
     }
+        bool isMoving = moveDirecton.sqrMagnitude > 0.01f && (isGrounded || onPlatform);
+        _animator.SetBool("iswalking", isMoving);
         if (!isKnocked)
         {
             PhysicsMovement(moveDirecton);

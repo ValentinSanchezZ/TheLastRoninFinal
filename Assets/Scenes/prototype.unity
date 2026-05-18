@@ -5371,9 +5371,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   MovSpeed: 4
-  JumpForce: 7.5
+  JumpForce: 7.58
   Rb: {fileID: 561562271}
   _playerController: {fileID: 0}
+  _animator: {fileID: 561562279}
   groundCheck: {fileID: 237683097}
   groundDistance: 1.36
   groundMask:
@@ -5489,6 +5490,34 @@ MonoBehaviour:
   puedeDisparar: 1
   puedeSaltar: 1
   puedeMoverCamara: 1
+  puedeCambiarMundo: 1
+  puedeDashear: 1
+  desbloqueoDisparo: 0
+  desbloqueoSalto: 0
+  desbloqueoCambioMundo: 0
+  desbloqueoDash: 0
+--- !u!95 &561562279
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561562269}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 749a31ab9f59dbf49b2eac00e2fa44f6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &687934975
 GameObject:
   m_ObjectHideFlags: 0
@@ -5643,6 +5672,7 @@ MonoBehaviour:
   colorEspiritual: {r: 0.21084018, g: 0.3136403, b: 0.4339623, a: 1}
   skyboxTerrenal: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   skyboxEspiritual: {fileID: 2100000, guid: 7c172a60c38017741867d18785df1624, type: 2}
+  _playerController: {fileID: 0}
 --- !u!1 &755902650
 GameObject:
   m_ObjectHideFlags: 0
@@ -14050,6 +14080,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialoguePanel: {fileID: 1175803350}
   dialogueText: {fileID: 992790956}
+  player: {fileID: 0}
   dialogueLines:
   - Hola me alegro volver a verte, paso tiempo desde la ultima vez
   - Atras mio hay unos botones que invocan a los enemigos, puedes probar derrotarlos
@@ -24921,6 +24952,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 561562278}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 561562279}
   m_SourcePrefab: {fileID: 100100000, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
 --- !u!43 &2092370010
 Mesh:

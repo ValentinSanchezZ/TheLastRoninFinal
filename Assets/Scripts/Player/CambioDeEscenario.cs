@@ -23,7 +23,7 @@ public class CambioDeEscenario : MonoBehaviour
 
     void Update()
     {
-        if (_playerController.puedeCambiarMundo && Input.GetKeyDown(KeyCode.E))
+        if (_playerController!=null&&      _playerController.puedeCambiarMundo && Input.GetKeyDown(KeyCode.E))
         {
             Transicion.SetTrigger("IniciarTransicion");
         }
