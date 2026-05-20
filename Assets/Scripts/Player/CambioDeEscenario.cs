@@ -43,6 +43,16 @@ public class CambioDeEscenario : MonoBehaviour
 
     private void SetEstadoFisicoYVisual(GameObject padre, bool estado)
     {
+        //Enemigos
+        Transform[] todosLosHijos = padre.GetComponentsInChildren<Transform>(true);
+        foreach (Transform hijo in todosLosHijos)
+        {
+            if (hijo.CompareTag("Enemy"))
+            {
+                hijo.gameObject.SetActive(estado);
+            }
+        }
+        
         // Apaga/Enciende los visuales
         MeshRenderer[] mallas = padre.GetComponentsInChildren<MeshRenderer>();
         foreach (MeshRenderer m in mallas)
