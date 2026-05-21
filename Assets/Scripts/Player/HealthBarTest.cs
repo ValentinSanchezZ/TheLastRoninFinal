@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System;
 
 public class HealthBarTest : MonoBehaviour
 {
@@ -19,20 +20,24 @@ public class HealthBarTest : MonoBehaviour
     [SerializeField] private Color damageColor = Color.red;
     [SerializeField] private Color originalColor;
     [SerializeField] private PlayerMovement playerMovement;
+
+    // EVENTOS
+    public event Action<float> OnPlayerDamaged;
+    public event Action OnPlayerDeath;
+
     private void Start()
     {
         currentHealth = maxHealth;
         UpdateHealthBar();
-        //para el rojo
+
         playerMovement = GetComponent<PlayerMovement>();
+
         playerRenderer.material = new Material(playerRenderer.material);
         originalColor = playerRenderer.material.color;
     }
 
     private void Update()
     {
-       
-
         if (Input.GetKeyDown(KeyCode.Z))
         {
             Heal(testAmount);
@@ -45,10 +50,12 @@ public class HealthBarTest : MonoBehaviour
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
 
         UpdateHealthBar();
-        // Knockback
+
+        // EVENTO
+        OnPlayerDamaged?.Invoke(currentHealth);
+
         playerMovement.ApplyKnockback(enemyPosition);
 
-        // Flash rojo
         StartCoroutine(DamageFlash());
 
         if (currentHealth <= 0)
@@ -73,6 +80,7 @@ public class HealthBarTest : MonoBehaviour
             healthSlider.value = currentHealth;
         }
     }
+
     IEnumerator DamageFlash()
     {
         playerRenderer.material.color = damageColor;
@@ -84,7 +92,9 @@ public class HealthBarTest : MonoBehaviour
 
     private void Die()
     {
-        Debug.Log("El jugador muri�");
-        
+        Debug.Log("El jugador murió");
+
+        // EVENTO
+        OnPlayerDeath?.Invoke();
     }
 }

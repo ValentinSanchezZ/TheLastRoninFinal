@@ -33,8 +33,8 @@ public class PlayerMovement : MonoBehaviour
     Vector2 moveDirecton;
 
     [Header("Knockback de daño")]
-    [SerializeField] private float knockbackForce = 8f;
-    [SerializeField] private float knockbackDuration = 0.2f;
+    [SerializeField] private float knockbackForce = 25f;
+    [SerializeField] private float knockbackDuration = 0.5f;
     [SerializeField] private bool isKnocked;
     [SerializeField] private float knockbackTimer;
 
@@ -161,14 +161,18 @@ public class PlayerMovement : MonoBehaviour
     }
 
      public void ApplyKnockback(Vector3 enemyPosition)
-    {
-        isKnocked = true;
-        knockbackTimer = knockbackDuration;
+{
+    isKnocked = true;
 
-        Vector3 direction = (transform.position - enemyPosition).normalized;
+    knockbackTimer = knockbackDuration;
 
-        direction.y = 0;
+    Vector3 direction =
+        (transform.position - enemyPosition).normalized;
 
-        Rb.linearVelocity = direction * knockbackForce;
-    }
+    direction.y = 0;
+
+    Rb.linearVelocity = Vector3.zero;
+
+    Rb.AddForce(direction * knockbackForce, ForceMode.Impulse);
+}
 }

@@ -1,95 +1,112 @@
 using UnityEngine;
+using System;
 
 public class EnemyMultiply : MonoBehaviour
 {
     public float health = 10f;
 
-    [SerializeField] private GameObject tenguSmollPrefab; 
-    [SerializeField] private int splitCount = 3; 
+    [SerializeField] private GameObject tenguSmollPrefab;
+    [SerializeField] private int splitCount = 3;
     [SerializeField] private float moveSpeed = 2.2f;
-    [SerializeField] private float spawnOffset = 0.5f; 
-    [SerializeField] private Transform target; 
+    [SerializeField] private float spawnOffset = 0.5f;
+    [SerializeField] private Transform target;
     [SerializeField] private float lookSpeed = 5f;
-    [SerializeField] private Rigidbody rb;
+
     private bool isDead = false;
+
     [SerializeField] private float damageEnemy = 15f;
 
-       void Start()
-{
-    
-    GameObject player = GameObject.FindWithTag("Player");
-    
-    if (player != null) 
+    // EVENTOS
+    public static event Action OnEnemySplit;
+    public static event Action OnEnemyMultiplyDeath;
+
+    void Start()
     {
-        target = player.transform;
+        GameObject player = GameObject.FindWithTag("Player");
+
+        if (player != null)
+        {
+            target = player.transform;
+        }
     }
-}
+
     void Update()
     {
-       if (target != null)
+        if (target != null)
         {
             MoverHaciaJugador();
         }
 
-        if (!isDead && health <= 0) 
+        if (!isDead && health <= 0)
         {
             Die();
-            return; 
+            return;
         }
 
-        // Esto hace que gire
-        if (!isDead) LookAtPlayer();
+        if (!isDead)
+        {
+            LookAtPlayer();
+        }
     }
 
     public void TakeDamage(float damage)
     {
         if (isDead) return;
+
         health -= damage;
-        if (health <= 0) Die();
+
+        if (health <= 0)
+        {
+            Die();
+        }
     }
+
     void MoverHaciaJugador()
     {
-        
         Vector3 direction = (target.position - transform.position).normalized;
-        
 
         if (direction != Vector3.zero)
         {
-            
             transform.forward = direction;
-            
-            
             transform.position += direction * moveSpeed * Time.deltaTime;
         }
     }
 
     void Die()
     {
-        isDead = true; 
-        Split(); 
-        Destroy(gameObject); 
+        isDead = true;
+
+        // EVENTO
+        OnEnemyMultiplyDeath?.Invoke();
+
+        Split();
+
+        Destroy(gameObject);
     }
 
     void Split()
     {
+        // EVENTO
+        OnEnemySplit?.Invoke();
+
         if (tenguSmollPrefab == null) return;
 
         for (int i = 0; i < splitCount; i++)
         {
             Vector3 spawnPos = transform.position + new Vector3(
-                Random.Range(-spawnOffset, spawnOffset),
-                0.1f, 
-                Random.Range(-spawnOffset, spawnOffset)
+                UnityEngine.Random.Range(-spawnOffset, spawnOffset),
+                0.1f,
+                UnityEngine.Random.Range(-spawnOffset, spawnOffset)
             );
 
             GameObject newEnemy = Instantiate(tenguSmollPrefab, spawnPos, Quaternion.identity);
 
-            // IMPORTANTE: Aquí pasamos los datos al pequeño
             TenguSmoll smollScript = newEnemy.GetComponent<TenguSmoll>();
+
             if (smollScript != null)
             {
-                smollScript.player = this.target; // Le pasa el Transform del jugador
-                smollScript.health = 1f;         // Le pone 1 de vida
+                smollScript.player = this.target;
+                smollScript.health = 1f;
             }
         }
     }
@@ -97,24 +114,33 @@ public class EnemyMultiply : MonoBehaviour
     void LookAtPlayer()
     {
         if (target == null) return;
+
         Vector3 direction = (target.position - transform.position).normalized;
+
         direction.y = 0;
+
         if (direction != Vector3.zero)
         {
             Quaternion targetRotation = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, lookSpeed * Time.deltaTime);
+
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                targetRotation,
+                lookSpeed * Time.deltaTime
+            );
         }
     }
-     private void OnTriggerEnter(Collider other)
+
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             HealthBarTest health = other.GetComponent<HealthBarTest>();
 
-        if (health != null)
-        {
-            health.TakeDamagePlayer(damageEnemy, transform.position);
+            if (health != null)
+            {
+                health.TakeDamagePlayer(damageEnemy, transform.position);
+            }
         }
-        }  
     }
 }

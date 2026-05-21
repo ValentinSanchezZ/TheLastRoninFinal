@@ -16,14 +16,29 @@ public class PlayerController : MonoBehaviour
     public bool desbloqueoDash;
 
     public void SetParalisisTotal(bool estado)
+{
+    if (estado)
     {
-        puedeMoverse = !estado;
-        puedeDisparar = !estado;
-        puedeSaltar = !estado;
-        puedeMoverCamara = !estado;
-        puedeCambiarMundo = !estado;
-        
+        // BLOQUEA TODO
+        puedeMoverse = false;
+        puedeDisparar = false;
+        puedeSaltar = false;
+        puedeMoverCamara = false;
+        puedeCambiarMundo = false;
+        puedeDashear = false;
     }
+    else
+    {
+        // RESTAURA SOLO LO DESBLOQUEADO
+        puedeMoverse = true;
+        puedeMoverCamara = true;
+
+        puedeDisparar = desbloqueoDisparo;
+        puedeSaltar = desbloqueoSalto;
+        puedeCambiarMundo = desbloqueoCambioMundo;
+        puedeDashear = desbloqueoDash;
+    }
+}
      public void SetParalisisDialogo(bool estado)
     {
         if (estado)
