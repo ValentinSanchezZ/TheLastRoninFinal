@@ -135,12 +135,14 @@ public class PlayerMovement : MonoBehaviour
 
     void Jump()
     {
+        _animator.SetTrigger("jump");
         transform.SetParent(null);
         Rb.AddForce(Vector3.up * JumpForce, ForceMode.VelocityChange);
     }
 
     void Dash()
     {
+   //     _animator.SetBool("isrunning",true);
         MovSpeed = 9.0f; 
         freeLookCam.Lens.FieldOfView = 80.0f;
     }
