@@ -136,7 +136,14 @@ public class PlayerMovement : MonoBehaviour
     void Jump()
     {
         _animator.SetTrigger("jump");
+        if (transform.parent != null)
+        {
         transform.SetParent(null);
+        }
+        if (Rb.linearVelocity.y < 0) 
+        {
+        Rb.linearVelocity = new Vector3(Rb.linearVelocity.x, 0, Rb.linearVelocity.z);
+        }
         Rb.AddForce(Vector3.up * JumpForce, ForceMode.VelocityChange);
     }
 

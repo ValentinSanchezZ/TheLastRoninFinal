@@ -123,6 +123,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lifeTime: 5
+  damageAmount: 2
+  hitParticles: {fileID: 4089972348783956351, guid: d80eed7744035674f84a8cbaec335b20, type: 3}
 --- !u!54 &-2677847413972657445
 Rigidbody:
   m_ObjectHideFlags: 0

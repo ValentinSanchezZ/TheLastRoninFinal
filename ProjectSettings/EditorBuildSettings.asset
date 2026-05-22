@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Nivel.unity
     guid: a8513f64a44debd4283bae336029cde8
+  - enabled: 0
+    path: Assets/Scenes/EscenaPruebasVFX.unity
+    guid: 9827578eb09bd6f46a6c2b781007188f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: b562cceca378e6d4ea056e8f142bade4, type: 2}
