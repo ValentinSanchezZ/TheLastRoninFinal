@@ -32,6 +32,11 @@ public class Dialogos : MonoBehaviour
                 {
                     NextDialogueLine();
                 }
+                else
+                {
+                    StopAllCoroutines();
+                    dialogueText.text = dialogueLines[LineIndex];
+                }
             }
             else 
             {
@@ -42,6 +47,11 @@ public class Dialogos : MonoBehaviour
                 else if (dialogueText.text == dialogueLinesExtra[LineIndex])
                 {
                     NextDialogueLineExtra();
+                }
+                else
+                {
+                    StopAllCoroutines();
+                    dialogueText.text = dialogueLinesExtra[LineIndex];
                 }
             }
         }

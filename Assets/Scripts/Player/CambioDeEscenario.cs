@@ -23,8 +23,11 @@ public class CambioDeEscenario : MonoBehaviour
 
     void Start()
     {
-        SetEstadoFisicoYVisual(objetosEspiritual, false);
-        SetEstadoFisicoYVisual(objetosTerrenal, true);
+        IniciarParticulas(objetosEspiritual);
+    IniciarParticulas(objetosTerrenal);
+
+    SetEstadoFisicoYVisual(objetosEspiritual, false);
+    SetEstadoFisicoYVisual(objetosTerrenal, true);
     }
 
     void Update()
@@ -78,16 +81,27 @@ public class CambioDeEscenario : MonoBehaviour
         }
 
         ParticleSystem[] particulas =
-            padre.GetComponentsInChildren<ParticleSystem>(true);
+    padre.GetComponentsInChildren<ParticleSystem>(true);
 
         foreach (ParticleSystem p in particulas)
         {
-            p.gameObject.SetActive(estado);
+            ParticleSystemRenderer renderer =
+                p.GetComponent<ParticleSystemRenderer>();
 
-            if (estado)
+            if (renderer != null)
             {
-                p.Play();
+                renderer.enabled = estado;
             }
         }
     }
+    private void IniciarParticulas(GameObject padre)
+{
+    ParticleSystem[] particulas =
+        padre.GetComponentsInChildren<ParticleSystem>(true);
+
+    foreach (ParticleSystem p in particulas)
+    {
+        p.Play(true);
+    }
+}
 }
