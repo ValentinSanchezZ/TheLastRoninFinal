@@ -93,6 +93,14 @@ public class CambioDeEscenario : MonoBehaviour
                 renderer.enabled = estado;
             }
         }
+
+        Light[] luces =
+        padre.GetComponentsInChildren<Light>(true);
+
+        foreach (Light l in luces)
+        {
+            l.enabled = estado;
+        }
     }
     private void IniciarParticulas(GameObject padre)
 {
