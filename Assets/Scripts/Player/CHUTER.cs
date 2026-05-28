@@ -6,6 +6,7 @@ public class CHUTER : MonoBehaviour
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private CamaraRaycast camRay;
+    [SerializeField]private Animator animator;
 
     [Header("Datos")]
     [SerializeField] private float shootForce = 20f;
@@ -14,6 +15,7 @@ public class CHUTER : MonoBehaviour
 
     void Start()
     {
+        animator = GetComponent<Animator>();
         _playerController = GetComponent<PlayerController>();
     }
 
@@ -22,11 +24,13 @@ public class CHUTER : MonoBehaviour
         if (_playerController.puedeDisparar && Input.GetMouseButtonDown(0))
         {
             Shoot();
+
         }
     }
 
     private void Shoot()
     {
+        animator.SetTrigger("fire_kunai");
         lastShootTime = Time.time;
 
     Vector3 direction = (camRay.hitPoint - firePoint.position).normalized;
@@ -34,7 +38,7 @@ public class CHUTER : MonoBehaviour
     GameObject projectile = Instantiate(
         projectilePrefab,
         firePoint.position,
-        Quaternion.LookRotation(direction) 
+        Quaternion.LookRotation(-direction) 
     );
 
     Rigidbody rb = projectile.GetComponent<Rigidbody>();

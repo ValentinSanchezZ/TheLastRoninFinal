@@ -149,13 +149,16 @@ public class PlayerMovement : MonoBehaviour
 
     void Dash()
     {
-   //     _animator.SetBool("isrunning",true);
+     _animator.SetBool("isrunning", true);
         MovSpeed = 9.0f; 
         freeLookCam.Lens.FieldOfView = 80.0f;
     }
 
     void ResetSpeed()
     {
+        _animator.SetBool("isrunning", false);
+
+
         MovSpeed = 4.0f;
         freeLookCam.Lens.FieldOfView = 70.0f;
     }
