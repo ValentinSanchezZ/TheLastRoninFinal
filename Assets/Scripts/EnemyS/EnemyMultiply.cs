@@ -1,9 +1,8 @@
 using UnityEngine;
 using System;
 
-public class EnemyMultiply : MonoBehaviour
+public class EnemyMultiply : EnemyBase
 {
-    public float health = 10f;
 
     [SerializeField] private GameObject tenguSmollPrefab;
     [SerializeField] private int splitCount = 3;
@@ -37,29 +36,12 @@ public class EnemyMultiply : MonoBehaviour
             MoverHaciaJugador();
         }
 
-        if (!isDead && health <= 0)
-        {
-            Die();
-            return;
-        }
-
         if (!isDead)
         {
             LookAtPlayer();
         }
     }
 
-    public void TakeDamage(float damage)
-    {
-        if (isDead) return;
-
-        health -= damage;
-
-        if (health <= 0)
-        {
-            Die();
-        }
-    }
 
     void MoverHaciaJugador()
     {
@@ -72,16 +54,17 @@ public class EnemyMultiply : MonoBehaviour
         }
     }
 
-    void Die()
+    protected override void Die()
     {
+        if (isDead) return;
+
         isDead = true;
 
-        // EVENTO
         OnEnemyMultiplyDeath?.Invoke();
 
         Split();
 
-        Destroy(gameObject);
+        base.Die();
     }
 
     void Split()
@@ -106,7 +89,7 @@ public class EnemyMultiply : MonoBehaviour
             if (smollScript != null)
             {
                 smollScript.player = this.target;
-                smollScript.health = 1f;
+                smollScript.SetHealth(1f);
             }
         }
     }

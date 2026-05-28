@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 
-public class EnemyShooter : MonoBehaviour
+public class EnemyShooter : EnemyBase
 {
     [SerializeField] private Transform target;
     [SerializeField] private float shootRange = 10f;
@@ -9,8 +9,6 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private float lastShootTime = 0f;
     [SerializeField] private GameObject EnemyBullet;
     [SerializeField] private Transform firePoint;
-
-    public float health = 10f;
 
     // EVENTOS
     public static event Action OnEnemyShooterDeath;
@@ -42,23 +40,6 @@ public class EnemyShooter : MonoBehaviour
         Vector3 direction = (target.position - transform.position).normalized;
         Quaternion lookRotation = Quaternion.LookRotation(direction);
         transform.rotation = lookRotation;
-    }
-
-    public void TakeDamage(float damage)
-    {
-        health -= damage;
-
-        if (health <= 0)
-        {
-            Die();
-        }
-    }
-
-    void Die()
-    {
-        OnEnemyShooterDeath?.Invoke();
-
-        Destroy(gameObject);
     }
 
     void TryShoot()

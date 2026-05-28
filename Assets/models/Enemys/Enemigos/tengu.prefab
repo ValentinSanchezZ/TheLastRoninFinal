@@ -122,11 +122,11 @@ MonoBehaviour:
   health: 20
   tenguSmollPrefab: {fileID: 6169834746967660238, guid: 5aec09fab7c22474bb5f414aafd93ded, type: 3}
   splitCount: 5
-  moveSpeed: 3
+  moveSpeed: 2
   spawnOffset: 0.5
-  player: {fileID: 0}
+  target: {fileID: 0}
   lookSpeed: 5
-  rb: {fileID: 0}
+  damageEnemy: 15
 --- !u!54 &928136258382420741
 Rigidbody:
   m_ObjectHideFlags: 0

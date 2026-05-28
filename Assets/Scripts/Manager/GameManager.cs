@@ -13,9 +13,7 @@ public class GameManager : MonoBehaviour
         playerHealth.OnPlayerDamaged += PlayerDamaged;
 
         // ENEMIGOS
-        TenguSmoll.OnEnemyDeath += EnemyKilled;
-        EnemyMultiply.OnEnemyMultiplyDeath += EnemyKilled;
-        EnemyShooter.OnEnemyShooterDeath += EnemyKilled;
+        EnemyBase.OnAnyEnemyDeath += EnemyKilled;
 
         // MUNDO
         CambioDeEscenario.OnWorldChanged += WorldChanged;
@@ -32,9 +30,7 @@ public class GameManager : MonoBehaviour
         playerHealth.OnPlayerDeath -= GameOver;
         playerHealth.OnPlayerDamaged -= PlayerDamaged;
 
-        TenguSmoll.OnEnemyDeath -= EnemyKilled;
-        EnemyMultiply.OnEnemyMultiplyDeath -= EnemyKilled;
-        EnemyShooter.OnEnemyShooterDeath -= EnemyKilled;
+        EnemyBase.OnAnyEnemyDeath += EnemyKilled;
 
         CambioDeEscenario.OnWorldChanged -= WorldChanged;
 
@@ -60,9 +56,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("Enemigos muertos: " + enemigosMuertos);
     }
 
-    void WorldChanged(bool espiritual)
+    void WorldChanged(WorldType world)
     {
-        Debug.Log("Cambio de mundo: " + espiritual);
+        Debug.Log("Cambio de mundo: " + world);
     }
 
     void TrapActivated()

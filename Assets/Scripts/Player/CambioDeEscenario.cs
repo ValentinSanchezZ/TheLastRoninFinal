@@ -4,7 +4,7 @@ using System;
 public class CambioDeEscenario : MonoBehaviour
 {
     [SerializeField] private Animator Transicion;
-    [SerializeField] private bool Espiritual = false;
+    [SerializeField] private WorldType currentWorld = WorldType.Terrenal;
 
     [SerializeField] private GameObject objetosEspiritual;
     [SerializeField] private GameObject objetosTerrenal;
@@ -19,7 +19,7 @@ public class CambioDeEscenario : MonoBehaviour
     [SerializeField] private PlayerController _playerController;
 
     // EVENTO
-    public static event Action<bool> OnWorldChanged;
+    public static event Action<WorldType> OnWorldChanged;
 
     void Start()
     {
@@ -42,19 +42,21 @@ public class CambioDeEscenario : MonoBehaviour
 
     public void CambioMundo()
     {
-        Espiritual = !Espiritual;
+        currentWorld = currentWorld == WorldType.Terrenal? WorldType.Espiritual: WorldType.Terrenal;
 
         // EVENTO
-        OnWorldChanged?.Invoke(Espiritual);
+        OnWorldChanged?.Invoke(currentWorld);
+
+        bool espiritual = currentWorld == WorldType.Espiritual;
 
         RenderSettings.ambientLight =
-            Espiritual ? colorEspiritual : colorTerrenal;
+            espiritual ? colorEspiritual : colorTerrenal;
 
         RenderSettings.skybox =
-            Espiritual ? skyboxEspiritual : skyboxTerrenal;
+            espiritual ? skyboxEspiritual : skyboxTerrenal;
 
-        SetEstadoFisicoYVisual(objetosEspiritual, Espiritual);
-        SetEstadoFisicoYVisual(objetosTerrenal, !Espiritual);
+        SetEstadoFisicoYVisual(objetosEspiritual, espiritual);
+        SetEstadoFisicoYVisual(objetosTerrenal, !espiritual);
     }
 
     private void SetEstadoFisicoYVisual(GameObject padre, bool estado)

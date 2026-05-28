@@ -1,9 +1,8 @@
 using UnityEngine;
 using System;
 
-public class TenguSmoll : MonoBehaviour
+public class TenguSmoll : EnemyBase
 {
-    [SerializeField] public float health = 1f;
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float damageEnemy = 5f;
 
@@ -11,16 +10,13 @@ public class TenguSmoll : MonoBehaviour
     [SerializeField] public Transform player;
 
     // EVENTO
-    public static event Action OnEnemyDeath;
+    void Muerte()
+    {
+        Die();
+    }
 
     void Update()
     {
-        if (health <= 0)
-        {
-            OnEnemyDeath?.Invoke();
-            Destroy(gameObject);
-            return;
-        }
 
         if (player != null)
         {
@@ -36,17 +32,6 @@ public class TenguSmoll : MonoBehaviour
         {
             transform.forward = direction;
             transform.position += direction * moveSpeed * Time.deltaTime;
-        }
-    }
-
-    public void TakeDamage(float damage)
-    {
-        health -= damage;
-
-        if (health <= 0)
-        {
-            OnEnemyDeath?.Invoke();
-            Destroy(gameObject);
         }
     }
 
