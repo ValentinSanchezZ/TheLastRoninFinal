@@ -19828,6 +19828,7 @@ MonoBehaviour:
   firePoint: {fileID: 411747550}
   projectilePrefab: {fileID: 5884654103410885809, guid: 01b9b61143a80fa42b7572b7522e89ac, type: 3}
   camRay: {fileID: 330585549}
+  animator: {fileID: 0}
   shootForce: 20
   _playerController: {fileID: 561562278}
   lastShootTime: 0
@@ -30882,10 +30883,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6067185528594298527, guid: 902f0dcb9d3825148b769ec4c026340f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ad3eb5c3959e1c4408d6317692e03110, type: 2}
     - target: {fileID: 919132149155446097, guid: 902f0dcb9d3825148b769ec4c026340f, type: 3}
       propertyPath: m_Name
       value: CRATER
       objectReference: {fileID: 0}
+    - target: {fileID: 1734355017127531364, guid: 902f0dcb9d3825148b769ec4c026340f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fad294a5fd5a55340a5f5e3979757f23, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
