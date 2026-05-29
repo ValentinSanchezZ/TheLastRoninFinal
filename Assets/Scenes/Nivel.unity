@@ -2440,7 +2440,7 @@ GameObject:
   - component: {fileID: 54442681}
   - component: {fileID: 54442680}
   - component: {fileID: 54442679}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: Cube (6)
   m_TagString: world
   m_Icon: {fileID: 0}
@@ -19826,7 +19826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   firePoint: {fileID: 411747550}
-  projectilePrefab: {fileID: 5884654103410885809, guid: 01b9b61143a80fa42b7572b7522e89ac, type: 3}
+  projectilePrefab: {fileID: 4754396696230354706, guid: e8c65fee69b814645908319278124ac5, type: 3}
   camRay: {fileID: 330585549}
   animator: {fileID: 0}
   shootForce: 20
