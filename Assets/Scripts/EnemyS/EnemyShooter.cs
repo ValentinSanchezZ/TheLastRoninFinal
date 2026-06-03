@@ -14,8 +14,9 @@ public class EnemyShooter : EnemyBase
     public static event Action OnEnemyShooterDeath;
     public static event Action OnEnemyShoot;
 
-    void Start()
-    {
+    protected override void Start()
+{
+    base.Start();
         GameObject player = GameObject.FindWithTag("Player");
 
         if (player != null)

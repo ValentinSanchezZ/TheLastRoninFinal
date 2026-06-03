@@ -30,7 +30,7 @@ public class GameManager : MonoBehaviour
         playerHealth.OnPlayerDeath -= GameOver;
         playerHealth.OnPlayerDamaged -= PlayerDamaged;
 
-        EnemyBase.OnAnyEnemyDeath += EnemyKilled;
+        EnemyBase.OnAnyEnemyDeath -= EnemyKilled;
 
         CambioDeEscenario.OnWorldChanged -= WorldChanged;
 

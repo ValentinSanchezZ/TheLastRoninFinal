@@ -189,10 +189,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5890a8ad89782514ea07f094e1ae9067, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  health: 10
+  spawnParticles: {fileID: 8762991531197692229, guid: c9eb52d8783840242b85dbf326584605, type: 3}
+  deathParticles: {fileID: 8762991531197692229, guid: c9eb52d8783840242b85dbf326584605, type: 3}
   target: {fileID: 0}
   shootRange: 15
   fireRate: 5
   lastShootTime: 0
   EnemyBullet: {fileID: 7942327589463391036, guid: 263a7b1e8f1e05e45a1eaaf6b6e72a93, type: 3}
   firePoint: {fileID: 1713779918473419210}
-  health: 10
