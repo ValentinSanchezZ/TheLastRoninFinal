@@ -42,7 +42,14 @@ public class CambioDeEscenario : MonoBehaviour
 
     public void CambioMundo()
     {
-        currentWorld = currentWorld == WorldType.Terrenal? WorldType.Espiritual: WorldType.Terrenal;
+            if (currentWorld == WorldType.Terrenal)
+        {
+            currentWorld = WorldType.Espiritual;
+        }
+        else
+        {
+             currentWorld = WorldType.Terrenal;
+        }
 
         // EVENTO
         OnWorldChanged?.Invoke(currentWorld);

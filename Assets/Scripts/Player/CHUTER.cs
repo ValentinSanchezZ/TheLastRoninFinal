@@ -29,16 +29,16 @@ public class CHUTER : MonoBehaviour
     }
 
     private void Shoot()
-    {
-        animator.SetTrigger("fire_kunai");
-        lastShootTime = Time.time;
+{
+    animator.SetTrigger("fire_kunai");
+    lastShootTime = Time.time;
 
     Vector3 direction = (camRay.hitPoint - firePoint.position).normalized;
 
     GameObject projectile = Instantiate(
         projectilePrefab,
         firePoint.position,
-        Quaternion.LookRotation(-direction) 
+        Quaternion.LookRotation(direction)
     );
 
     Rigidbody rb = projectile.GetComponent<Rigidbody>();
@@ -47,5 +47,5 @@ public class CHUTER : MonoBehaviour
     {
         rb.linearVelocity = direction * shootForce;
     }
-    }
+}
 }

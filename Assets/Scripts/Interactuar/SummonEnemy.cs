@@ -1,37 +1,40 @@
 using UnityEngine;
-using TMPro;
+using System.Collections.Generic;
 
 public class SummonEnemy : MonoBehaviour
 {
-    [SerializeField] bool IsPlayerRanger;
-    [SerializeField] private GameObject Enemy;
-    [SerializeField] private Transform puntoAparicion;
-    
-    
-    void Update()
-    {
-        if (IsPlayerRanger && Input.GetKeyDown(KeyCode.F))
-        {
-            Instantiate(Enemy, puntoAparicion.position, puntoAparicion.rotation);
-        }
-        
-    }
+    [Header("Enemy")]
+    [SerializeField] private GameObject enemyPrefab;
+
+    [Header("Spawn Points")]
+    [SerializeField] private List<Transform> puntosAparicion = new List<Transform>();
+
+    [Header("Opciones")]
+    [SerializeField] private bool invocarSoloUnaVez = true;
+
+    private bool yaInvocado;
+
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.CompareTag("Player"))
         {
-            IsPlayerRanger = true;
-            
-        }
+            if (invocarSoloUnaVez && yaInvocado)
+                return;
 
+            InvocarEnemigos();
+
+            yaInvocado = true;
+        }
     }
 
-    private void OnTriggerExit(Collider collision)
+    private void InvocarEnemigos()
     {
-        if (collision.gameObject.CompareTag("Player"))
+        foreach (Transform punto in puntosAparicion)
         {
-            IsPlayerRanger = false;
-            
+            if (punto != null)
+            {
+                Instantiate(enemyPrefab, punto.position, punto.rotation);
+            }
         }
     }
 }

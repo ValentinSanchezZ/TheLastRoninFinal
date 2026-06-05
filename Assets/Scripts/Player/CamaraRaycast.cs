@@ -2,34 +2,28 @@ using UnityEngine;
 
 public class CamaraRaycast : MonoBehaviour
 {
-    [SerializeField] public Vector3 hitPoint;
-    public LayerMask layerMask;
-    public float debugRayDistance = 100f; 
-    [SerializeField] private Transform RayCheck;
+    public Vector3 hitPoint;
+
+    [SerializeField] private LayerMask layerMask;
+    [SerializeField] private float debugRayDistance = 100f;
 
     void Update()
     {
-        Ray ray = new Ray(RayCheck.position, RayCheck.forward); 
-    RaycastHit hit;
+        Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.65f, 0));
 
-    if (Physics.Raycast(ray, out hit, Mathf.Infinity, layerMask))
-    {
-        hitPoint = hit.point;
-        Debug.DrawLine(ray.origin, hitPoint, Color.red);
-    }
-    else
-    {
-        hitPoint = ray.GetPoint(debugRayDistance);
-        Debug.DrawRay(ray.origin, ray.direction * debugRayDistance, Color.yellow);
-    }
-        
-    }
-    private void OnDrawGizmos()
-    {
-        if (RayCheck != null)
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, layerMask))
         {
-            Gizmos.color = Color.red;
-            Gizmos.DrawRay(RayCheck.position, RayCheck.forward * debugRayDistance);
+            hitPoint = hit.point;
+
+            Debug.DrawLine(ray.origin, hitPoint, Color.red);
+        }
+        else
+        {
+            hitPoint = ray.GetPoint(debugRayDistance);
+
+            Debug.DrawRay(ray.origin, ray.direction * debugRayDistance, Color.yellow);
         }
     }
 }
