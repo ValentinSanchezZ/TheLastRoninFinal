@@ -188,6 +188,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Portal (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3166243265106164429, guid: 19213061f4ebb0645a3576285c0b6cfc, type: 3}
+      propertyPath: VelocityModule.z.scalar
+      value: -0.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166243265106164429, guid: 19213061f4ebb0645a3576285c0b6cfc, type: 3}
+      propertyPath: VelocityModule.inWorldSpace
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8163328087612454326, guid: 19213061f4ebb0645a3576285c0b6cfc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.936668

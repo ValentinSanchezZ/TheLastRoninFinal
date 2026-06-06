@@ -9,6 +9,10 @@ public class MusicManager : MonoBehaviour
     [Header("Audio")]
     public AudioSource audioSource;
 
+    [Header("Volume")]
+[Range(0f, 1f)]
+[SerializeField] private float musicVolume = 0.3f;
+
     [Header("Fade")]
     public float fadeDuration = 1f;
 
@@ -40,27 +44,18 @@ public class MusicManager : MonoBehaviour
         UpdateMusic();
     }
 
-    // =========================
-    // ZONES
-    // =========================
     public void EnterZone(MusicZone zone)
     {
         currentZone = zone;
         UpdateMusic();
     }
-
-    // =========================
-    // SPIRITUAL MODE
-    // =========================
+    
     public void SetSpiritualWorld(bool active)
     {
         spiritualWorld = active;
         UpdateMusic();
     }
 
-    // =========================
-    // CORE LOGIC
-    // =========================
     void UpdateMusic()
     {
         AudioClip targetClip = null;
@@ -93,28 +88,27 @@ public class MusicManager : MonoBehaviour
 
     IEnumerator FadeRoutine(AudioClip newClip)
     {
-        float startVolume = audioSource.volume;
-
-        // FADE OUT
         while (audioSource.volume > 0)
-        {
-            audioSource.volume -= startVolume * Time.deltaTime / fadeDuration;
-            yield return null;
-        }
+    {
+        audioSource.volume -= Time.deltaTime / fadeDuration;
+        yield return null;
+    }
 
-        audioSource.Stop();
+    audioSource.volume = 0f;
 
-        // CAMBIO DE CLIP
-        audioSource.clip = newClip;
-        audioSource.Play();
+    audioSource.Stop();
 
-        // FADE IN
-        while (audioSource.volume < startVolume)
-        {
-            audioSource.volume += startVolume * Time.deltaTime / fadeDuration;
-            yield return null;
-        }
+    // CAMBIO DE CLIP
+    audioSource.clip = newClip;
+    audioSource.Play();
 
-        audioSource.volume = startVolume;
+    // FADE IN
+    while (audioSource.volume < musicVolume)
+    {
+        audioSource.volume += Time.deltaTime / fadeDuration;
+        yield return null;
+    }
+
+    audioSource.volume = musicVolume;
     }
 }

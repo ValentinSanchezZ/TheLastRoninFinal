@@ -83,7 +83,7 @@ public class PlayerMovement : MonoBehaviour
         }
         
         // Dash e Inputs
-        if (_playerController.desbloqueoDash && Input.GetKey(KeyCode.LeftShift)) Dash();
+        if ( _playerController.desbloqueoDash && Input.GetKey(KeyCode.LeftShift)) Dash();
         else ResetSpeed();
 
         if (_playerController.puedeSaltar && jumpAction.action.WasPerformedThisFrame() && (isGrounded || onPlatform))

@@ -150,6 +150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioSource: {fileID: 772062954}
+  musicVolume: 0.25
   fadeDuration: 1
   defaultTerrenalMusic: {fileID: 8300000, guid: 3c8b4fb0c227e8f439c1ee815e7ff4a2, type: 3}
   defaultSpiritualMusic: {fileID: 0}
