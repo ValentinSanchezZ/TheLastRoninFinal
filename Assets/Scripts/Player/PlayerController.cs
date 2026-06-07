@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    public bool puedeMoverse = true;
-    public bool puedeDisparar = true;
-    public bool puedeSaltar = true;
-    public bool puedeMoverCamara = true;
-    public bool puedeCambiarMundo = true;
-    public bool puedeDashear = true;
+    [SerializeField] private bool puedeMoverse = true;
+    [SerializeField] private bool puedeDisparar = true;
+    [SerializeField] private bool puedeSaltar = true;
+    [SerializeField] private bool puedeMoverCamara = true;
+    [SerializeField] private bool puedeCambiarMundo = true;
+    [SerializeField] private bool puedeDashear = true;
 
     //desbloqueos de habilidades tutorial
-    public bool desbloqueoDisparo;
-    public bool desbloqueoSalto;
-    public bool desbloqueoCambioMundo;
-    public bool desbloqueoDash;
+    [SerializeField] private bool desbloqueoDisparo;
+    [SerializeField] private bool desbloqueoSalto;
+    [SerializeField] private bool desbloqueoCambioMundo;
+    [SerializeField] private bool desbloqueoDash;
 
     public void SetParalisisTotal(bool estado)
 {
