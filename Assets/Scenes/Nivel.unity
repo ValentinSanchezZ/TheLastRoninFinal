@@ -19431,7 +19431,7 @@ MonoBehaviour:
   camRay: {fileID: 330585549}
   animator: {fileID: 0}
   shootForce: 20
-  _playerController: {fileID: 0}
+  _playerController: {fileID: 561562278}
   lastShootTime: 0
 --- !u!65 &561562275
 BoxCollider:

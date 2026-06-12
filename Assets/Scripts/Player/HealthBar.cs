@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System;
+using UnityEngine.SceneManagement;
 
 public class HealthBarTest : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class HealthBarTest : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private Slider healthSlider;
+    [SerializeField] private string sceneName;
 
     [Header("Test")]
     [SerializeField] private float testAmount = 10f;
@@ -92,6 +94,7 @@ public class HealthBarTest : MonoBehaviour
 
     private void Die()
     {
+        SceneManager.LoadScene(sceneName);
         Debug.Log("El jugador murió");
 
         // EVENTO
