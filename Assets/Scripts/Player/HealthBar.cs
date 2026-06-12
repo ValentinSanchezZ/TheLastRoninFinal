@@ -95,11 +95,19 @@ public class HealthBarTest : MonoBehaviour
 
     private void Die()
     {
-        SceneManager.LoadScene(sceneName);
-        Debug.Log("El jugador murió");
-        animator.SetTrigger("die");
-
-        // EVENTO
-        OnPlayerDeath?.Invoke();
+        StartCoroutine(DeathCoroutine());
     }
+
+    private IEnumerator DeathCoroutine()
+{
+    animator.SetTrigger("die");
+
+    OnPlayerDeath?.Invoke();
+
+    yield return new WaitForSeconds(2f);
+
+    Cursor.visible = true;
+    Cursor.lockState = CursorLockMode.None;
+    SceneManager.LoadScene(sceneName);
+}
 }

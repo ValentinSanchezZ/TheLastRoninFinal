@@ -5560,7 +5560,7 @@ MonoBehaviour:
   healthSlider: {fileID: 1361440533}
   sceneName: ElegirLugar
   testAmount: 10
-  animator: {fileID: 0}
+  animator: {fileID: 561562279}
   playerRenderer: {fileID: 1000824366}
   damageColor: {r: 1, g: 0, b: 0, a: 1}
   originalColor: {r: 0, g: 0, b: 0, a: 0}
