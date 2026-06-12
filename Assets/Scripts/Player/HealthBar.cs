@@ -16,6 +16,7 @@ public class HealthBarTest : MonoBehaviour
 
     [Header("Test")]
     [SerializeField] private float testAmount = 10f;
+    [SerializeField] private Animator animator;
 
     [Header("Damage Red Player")]
     [SerializeField] private SkinnedMeshRenderer playerRenderer;
@@ -96,6 +97,7 @@ public class HealthBarTest : MonoBehaviour
     {
         SceneManager.LoadScene(sceneName);
         Debug.Log("El jugador murió");
+        animator.SetTrigger("die");
 
         // EVENTO
         OnPlayerDeath?.Invoke();
