@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System;
+using UnityEngine.SceneManagement;
 
 public class HealthBarTest : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class HealthBarTest : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private Slider healthSlider;
+    [SerializeField] private string sceneName;
 
     [Header("Test")]
     [SerializeField] private float testAmount = 10f;
@@ -93,10 +95,19 @@ public class HealthBarTest : MonoBehaviour
 
     private void Die()
     {
-        Debug.Log("El jugador murió");
-        animator.SetTrigger("die");
-
-        // EVENTO
-        OnPlayerDeath?.Invoke();
+        StartCoroutine(DeathCoroutine());
     }
+
+    private IEnumerator DeathCoroutine()
+{
+    animator.SetTrigger("die");
+
+    OnPlayerDeath?.Invoke();
+
+    yield return new WaitForSeconds(2f);
+
+    Cursor.visible = true;
+    Cursor.lockState = CursorLockMode.None;
+    SceneManager.LoadScene(sceneName);
+}
 }
