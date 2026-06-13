@@ -19485,7 +19485,9 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 100
   healthSlider: {fileID: 1361440533}
+  sceneName: 
   testAmount: 10
+  animator: {fileID: 0}
   playerRenderer: {fileID: 1000824366}
   damageColor: {r: 1, g: 0, b: 0, a: 1}
   originalColor: {r: 0, g: 0, b: 0, a: 0}
@@ -55225,8 +55227,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17d6962156d248041b34dd1205d5044b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  terrenalMusic: {fileID: 8300000, guid: 373a89c2927a5f7489ca3944f2ef294a, type: 3}
-  espiritualMusic: {fileID: 8300000, guid: 1e1e8d1ecc4e1314fa7d95cc001db2d7, type: 3}
+  terrenalMusic: {fileID: 8300000, guid: 41433f747be664a4fad91f02b94d9107, type: 3}
+  espiritualMusic: {fileID: 8300000, guid: 41433f747be664a4fad91f02b94d9107, type: 3}
 --- !u!1001 &1282536312
 PrefabInstance:
   m_ObjectHideFlags: 0
