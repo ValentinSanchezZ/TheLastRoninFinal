@@ -10,18 +10,17 @@ public class TrapSpikes : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && other is CapsuleCollider)
+        if (other.gameObject.layer == LayerMask.NameToLayer("PlayerHitbox"))
+    {
+        OnTrapTriggered?.Invoke();
+
+        HealthBarTest health = other.GetComponentInParent<HealthBarTest>();
+
+        if (health != null)
         {
-            // EVENTO
-            OnTrapTriggered?.Invoke();
-
-            HealthBarTest health = other.GetComponent<HealthBarTest>();
-
-            if (health != null)
-            {
-                health.TakeDamagePlayer(damageTrap, transform.position);
-            }
+            health.TakeDamagePlayer(damageTrap, transform.position);
         }
+    }
     }
 }
 
