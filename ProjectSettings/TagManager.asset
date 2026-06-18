@@ -19,8 +19,8 @@ TagManager:
   - Floor
   - Plataforma
   - Player
-  - 
-  - 
+  - PlayerHitbox
+  - PlayerCollider
   - 
   - 
   - 
