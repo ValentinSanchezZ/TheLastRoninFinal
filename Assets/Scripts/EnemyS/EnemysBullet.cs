@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using UnityEngine;
 
 public class EnemysBullet : MonoBehaviour
@@ -21,13 +20,17 @@ public class EnemysBullet : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
+         UnityEngine.Debug.Log("Choqué con: " + other.name);
+         
         if (other.CompareTag("Player"))
         {
-            HealthBarTest health = other.GetComponent<HealthBarTest>();
-            Destroy(gameObject);
+            UnityEngine.Debug.Log("Golpeé al player");
+           HealthBarTest health = other.GetComponentInParent<HealthBarTest>();
+          
 
         if (health != null)
         {
+            UnityEngine.Debug.Log("Encontré HealthBar");
             health.TakeDamagePlayer(damageEnemy, transform.position);
         }
         }   

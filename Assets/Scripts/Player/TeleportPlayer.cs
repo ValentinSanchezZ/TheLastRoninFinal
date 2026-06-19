@@ -7,11 +7,14 @@ public class TeleportPlayer : MonoBehaviour
     [SerializeField] private AnimationTP animationTP;
 
     private void OnTriggerEnter(Collider other)
+{
+    if (other.CompareTag("Player"))
     {
-        if (other.CompareTag("Player"))
-        {
-            animatorPortal.SetTrigger("Portal");
-            animationTP.ConfigurarTeleport( other.transform, destino);
-        }
+        animatorPortal.SetTrigger("Portal");
+
+        Transform playerRoot = other.transform.root;
+
+        animationTP.ConfigurarTeleport(playerRoot, destino);
     }
+}
 }

@@ -5,8 +5,17 @@ public class KUNAI : MonoBehaviour
     [SerializeField] private float lifeTime = 5f;
     [SerializeField] private float damageAmount = 2f;
 
+    [SerializeField] private AudioClip worldImpactSound;
+    [SerializeField] private AudioClip enemyImpactSound;
+    [SerializeField] private AudioSource audioSource;
+
     [Header("Partículas")]
     [SerializeField] private GameObject hitParticles;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     private void Start()
     {
@@ -18,63 +27,59 @@ public class KUNAI : MonoBehaviour
         // --- EVITAR EL ERROR DE CLOSESTPOINT ---
         Vector3 hitPosition;
 
-        // Si es un MeshCollider y NO es convexo, usamos bounds.ClosestPoint para evitar el crash
         if (other is MeshCollider meshCollider && !meshCollider.convex)
         {
             hitPosition = other.bounds.ClosestPoint(transform.position);
         }
         else
         {
-            // Para Box, Sphere, Capsule o Mesh Convexo, usamos el método óptimo
             hitPosition = other.ClosestPoint(transform.position);
         }
         // ----------------------------------------
 
-        // Dirección para empujar la partícula fuera de la pared
         Vector3 direction = (transform.position - other.transform.position).normalized;
         hitPosition += direction * 0.1f;
 
         // ENEMIGO
         if (other.CompareTag("Enemy"))
         {
+            // Reproduce el sonido en la posición del impacto y sobrevive a la destrucción del Kunai
+            if (enemyImpactSound != null)
+            {
+                AudioSource.PlayClipAtPoint(enemyImpactSound, hitPosition, audioSource ? audioSource.volume : 1f);
+            }
+
             other.SendMessage(
                 "TakeDamage",
                 damageAmount,
                 SendMessageOptions.DontRequireReceiver
             );
 
-            // PARTICULAS
-            if (hitParticles != null)
-            {
-                GameObject effect = Instantiate(
-                    hitParticles,
-                    hitPosition,
-                    Quaternion.identity
-                );
-
-                Destroy(effect, 2f);
-            }
-
+            SpawnParticles(hitPosition);
             Destroy(gameObject);
         }
 
-        // MUNDO
+        // MUNDO (Revisá que en Unity el tag sea exactamente "world" en minúscula)
         if (other.CompareTag("world"))
         {
-            // PARTICULAS
-            if (hitParticles != null)
+            // Reproduce el sonido en la posición del impacto y sobrevive a la destrucción del Kunai
+            if (worldImpactSound != null)
             {
-                GameObject effect = Instantiate(
-                    hitParticles,
-                    hitPosition,
-                    Quaternion.identity
-                );
-                
-                // Nota: Añadido Destroy para que las partículas del mundo no se queden infinitamente en la escena
-                Destroy(effect, 2f); 
+                AudioSource.PlayClipAtPoint(worldImpactSound, hitPosition, audioSource ? audioSource.volume : 1f);
             }
 
+            SpawnParticles(hitPosition);
             Destroy(gameObject);
+        }
+    }
+
+    // Método auxiliar para no repetir código de partículas
+    private void SpawnParticles(Vector3 position)
+    {
+        if (hitParticles != null)
+        {
+            GameObject effect = Instantiate(hitParticles, position, Quaternion.identity);
+            Destroy(effect, 2f);
         }
     }
 }
