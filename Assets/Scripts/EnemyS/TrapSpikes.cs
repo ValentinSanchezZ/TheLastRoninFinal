@@ -10,7 +10,7 @@ public class TrapSpikes : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == LayerMask.NameToLayer("PlayerHitbox"))
+        if (other.GetComponent<PlayerController>())
     {
         OnTrapTriggered?.Invoke();
 
