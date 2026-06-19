@@ -33,10 +33,29 @@ public class HealthBarTest : MonoBehaviour
         currentHealth = maxHealth;
         UpdateHealthBar();
 
-        playerMovement = GetComponent<PlayerMovement>();
+        // Asignación automática de componentes para evitar errores en el Inspector
+        if (playerMovement == null)
+        {
+            playerMovement = GetComponent<PlayerMovement>();
+        }
 
-        playerRenderer.material = new Material(playerRenderer.material);
-        originalColor = playerRenderer.material.color;
+        // --- SOLUCIÓN AL ERROR DE ASIGNACIÓN ---
+        if (playerRenderer == null)
+        {
+            // Busca el SkinnedMeshRenderer en este objeto o en los hijos del personaje
+            playerRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
+        }
+
+        // Verificación final de seguridad antes de clonar el material
+        if (playerRenderer != null)
+        {
+            playerRenderer.material = new Material(playerRenderer.material);
+            originalColor = playerRenderer.material.color;
+        }
+        else
+        {
+            Debug.LogError($"[HealthBarTest] No se encontró ningún SkinnedMeshRenderer en {gameObject.name} ni en sus hijos. Por favor, asígnalo manualmente en el Inspector.", this);
+        }
     }
 
     private void Update()
@@ -57,9 +76,16 @@ public class HealthBarTest : MonoBehaviour
         // EVENTO
         OnPlayerDamaged?.Invoke(currentHealth);
 
-        playerMovement.ApplyKnockback(enemyPosition);
+        if (playerMovement != null)
+        {
+            playerMovement.ApplyKnockback(enemyPosition);
+        }
 
-        StartCoroutine(DamageFlash());
+        // Solo hace el flash si el renderer existe
+        if (playerRenderer != null)
+        {
+            StartCoroutine(DamageFlash());
+        }
 
         if (currentHealth <= 0)
         {
@@ -99,15 +125,26 @@ public class HealthBarTest : MonoBehaviour
     }
 
     private IEnumerator DeathCoroutine()
-{
-    animator.SetTrigger("die");
+    {
+        if (animator != null)
+        {
+            animator.SetTrigger("die");
+        }
 
-    OnPlayerDeath?.Invoke();
+        OnPlayerDeath?.Invoke();
 
-    yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(2f);
 
-    Cursor.visible = true;
-    Cursor.lockState = CursorLockMode.None;
-    SceneManager.LoadScene(sceneName);
-}
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+        
+        if (!string.IsNullOrEmpty(sceneName))
+        {
+            SceneManager.LoadScene(sceneName);
+        }
+        else
+        {
+            Debug.LogError("[HealthBarTest] Falta escribir el nombre de la escena (sceneName) en el Inspector para poder reiniciar.");
+        }
+    }
 }

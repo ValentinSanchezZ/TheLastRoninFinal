@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class KUNAI : MonoBehaviour
 {
     [SerializeField] private float lifeTime = 5f;
@@ -16,13 +15,23 @@ public class KUNAI : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // POSICIÓN DEL IMPACTO
-        Vector3 hitPosition = other.ClosestPoint(transform.position);
+        // --- EVITAR EL ERROR DE CLOSESTPOINT ---
+        Vector3 hitPosition;
 
-        Vector3 direction =
-        (transform.position - other.transform.position).normalized;
+        // Si es un MeshCollider y NO es convexo, usamos bounds.ClosestPoint para evitar el crash
+        if (other is MeshCollider meshCollider && !meshCollider.convex)
+        {
+            hitPosition = other.bounds.ClosestPoint(transform.position);
+        }
+        else
+        {
+            // Para Box, Sphere, Capsule o Mesh Convexo, usamos el método óptimo
+            hitPosition = other.ClosestPoint(transform.position);
+        }
+        // ----------------------------------------
 
-        // Empuja la particula fuera de la pared
+        // Dirección para empujar la partícula fuera de la pared
+        Vector3 direction = (transform.position - other.transform.position).normalized;
         hitPosition += direction * 0.1f;
 
         // ENEMIGO
@@ -36,13 +45,14 @@ public class KUNAI : MonoBehaviour
 
             // PARTICULAS
             if (hitParticles != null)
-         {
-            GameObject effect = Instantiate(
-            hitParticles,
-            hitPosition,
-            Quaternion.identity );
+            {
+                GameObject effect = Instantiate(
+                    hitParticles,
+                    hitPosition,
+                    Quaternion.identity
+                );
 
-             Destroy(effect, 2f);
+                Destroy(effect, 2f);
             }
 
             Destroy(gameObject);
@@ -54,11 +64,14 @@ public class KUNAI : MonoBehaviour
             // PARTICULAS
             if (hitParticles != null)
             {
-                Instantiate(
+                GameObject effect = Instantiate(
                     hitParticles,
                     hitPosition,
                     Quaternion.identity
                 );
+                
+                // Nota: Añadido Destroy para que las partículas del mundo no se queden infinitamente en la escena
+                Destroy(effect, 2f); 
             }
 
             Destroy(gameObject);
