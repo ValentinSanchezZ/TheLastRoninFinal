@@ -518,6 +518,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4296385042833277457}
+  - component: {fileID: 7638348800914287030}
+  - component: {fileID: 4248889056905908755}
+  - component: {fileID: 209950409325868666}
+  - component: {fileID: 8256525127410134736}
+  - component: {fileID: 1142891725049071952}
+  - component: {fileID: 2488595358306977380}
+  - component: {fileID: 8992582642447816324}
+  - component: {fileID: 2932329192032299849}
+  - component: {fileID: 3735035284618966021}
   m_Layer: 0
   m_Name: Ninja of Obscurity v02
   m_TagString: Untagged
@@ -542,6 +551,214 @@ Transform:
   - {fileID: 8330835786596510095}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &7638348800914287030
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 112
+  m_CollisionDetection: 1
+--- !u!136 &4248889056905908755
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Material: {fileID: 13400000, guid: 6dfbfe9c0270ecf4e957a59a8c9e3678, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.2
+  m_Height: 1.8466746
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.92666274, z: 0}
+--- !u!65 &209950409325868666
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.4010549, y: 1.8728704, z: 2.1706214}
+  m_Center: {x: 0.0026955605, y: 0.96575785, z: 0.1491051}
+--- !u!114 &8256525127410134736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b7286c6b683c0c4ba56b91f999d8cd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  MovSpeed: 4
+  JumpForce: 7.58
+  Rb: {fileID: 0}
+  _playerController: {fileID: 0}
+  _animator: {fileID: 0}
+  groundCheck: {fileID: 0}
+  groundDistance: 1.36
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
+  isGrounded: 1
+  platformMask:
+    serializedVersion: 2
+    m_Bits: 128
+  onPlatform: 0
+  platformCheck: {fileID: 0}
+  moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  freeLookCam: {fileID: 0}
+  CamaraMovement: {fileID: 0}
+  knockbackForce: 30
+  knockbackDuration: 0.7
+  isKnocked: 0
+  knockbackTimer: 0
+--- !u!114 &1142891725049071952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cb7913af5ef45a49a56f6326e1f82d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  firePoint: {fileID: 0}
+  projectilePrefab: {fileID: 4754396696230354706, guid: e8c65fee69b814645908319278124ac5, type: 3}
+  camRay: {fileID: 0}
+  animator: {fileID: 0}
+  shootForce: 20
+  _playerController: {fileID: 0}
+  lastShootTime: 0
+--- !u!114 &2488595358306977380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff5c50a532387884ab6b49ecbcff7513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  interactPanel: {fileID: 0}
+  interactPanelBool: 0
+  interactText: {fileID: 0}
+  interactLines: []
+--- !u!114 &8992582642447816324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d54aa19e5ffa124a9430759a7d2ddde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
+  currentHealth: 100
+  healthSlider: {fileID: 0}
+  sceneName: ElegirLugar
+  testAmount: 10
+  animator: {fileID: 0}
+  playerRenderer: {fileID: 0}
+  damageColor: {r: 1, g: 0, b: 0, a: 1}
+  originalColor: {r: 0, g: 0, b: 0, a: 0}
+  playerMovement: {fileID: 0}
+--- !u!114 &2932329192032299849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bd2d5536322f1b4d95ebe1755b081e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  puedeMoverse: 1
+  puedeDisparar: 1
+  puedeSaltar: 1
+  puedeMoverCamara: 1
+  puedeCambiarMundo: 1
+  puedeDashear: 1
+  desbloqueoDisparo: 0
+  desbloqueoSalto: 0
+  desbloqueoCambioMundo: 0
+  desbloqueoDash: 1
+--- !u!95 &3735035284618966021
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801656695894173647}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1b94367d08be9b84992beec20346d5ad, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2252921151709241219
 GameObject:
   m_ObjectHideFlags: 0
