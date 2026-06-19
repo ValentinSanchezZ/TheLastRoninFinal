@@ -9,7 +9,7 @@ public class cambio_de_modelo : MonoBehaviour
     private bool usandoPersonaje1 = true;
 
     void Start()
-    {
+    {personaje2.transform.position = personaje1.transform.position;
         personaje1.SetActive(true);
         personaje2.SetActive(false);
     }
