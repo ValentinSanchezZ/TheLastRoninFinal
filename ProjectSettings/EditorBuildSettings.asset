@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Nivel.unity
     guid: a8513f64a44debd4283bae336029cde8
+  - enabled: 1
+    path: Assets/Scenes/Instrucciones.unity
+    guid: d5ea03ca4cdaef94baa4eaf89edbeafc
+  - enabled: 1
+    path: Assets/Scenes/Creditos.unity
+    guid: a399901558e46a145b999738923b1808
   - enabled: 0
     path: Assets/Scenes/EscenaPruebasVFX.unity
     guid: 9827578eb09bd6f46a6c2b781007188f

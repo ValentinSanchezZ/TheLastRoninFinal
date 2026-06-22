@@ -62,7 +62,7 @@ Material:
     - _WeightNormal: 0
     m_Colors:
     - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
-    - _FaceColor: {r: 0.005962971, g: 0.0064895614, b: 0.01886791, a: 1}
+    - _FaceColor: {r: 0.9056604, g: 0.09825563, b: 0.09825563, a: 1}
     - _OutlineColor: {r: 0.22196516, g: 1.2684357, b: 1.6226416, a: 1}
     - _UnderlayColor: {r: 0.05197579, g: 0.06273057, b: 0.1509434, a: 0.5}
   m_BuildTextureStacks: []
