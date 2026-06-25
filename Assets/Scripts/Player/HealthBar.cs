@@ -67,7 +67,8 @@ public class HealthBarTest : MonoBehaviour
     }
 
     public void TakeDamagePlayer(float amount, Vector3 enemyPosition)
-    {
+    {if (animator!=null)
+        animator.SetTrigger("damage");
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
 
