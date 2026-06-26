@@ -50,6 +50,9 @@ public class PauseMenuPorCodigo : MonoBehaviour
         Time.timeScale = 1f;
         juegoPausado = false;
         mostrarOpciones = false;
+
+         Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
     }
 
     private void PausarJuego()

@@ -16,6 +16,7 @@ public class Dialogos : MonoBehaviour
     [SerializeField, TextArea(5, 7)] private string[] dialogueLines;
     [SerializeField, TextArea(5, 7)] private string[] dialogueLinesExtra;
     [SerializeField] bool IsPlayerRanger;
+    public static bool IsDialogueActive;
     [SerializeField] bool dialogueStart;
     [SerializeField] bool primeraVezTerminada = false;
     [SerializeField] int LineIndex;
@@ -64,6 +65,7 @@ public class Dialogos : MonoBehaviour
     private void StartDialogue()
     {
         dialogueStart = true;
+        IsDialogueActive = true;
         dialoguePanel.SetActive(true);
         LineIndex = 0;
         player.SetParalisisDialogo(true);
@@ -73,6 +75,7 @@ public class Dialogos : MonoBehaviour
     private void StartDialogueExtra()
     {
         dialogueStart = true;
+        IsDialogueActive = true;
         dialoguePanel.SetActive(true);
         LineIndex = 0;
         StartCoroutine(ShowLineExtras());
@@ -89,6 +92,7 @@ public class Dialogos : MonoBehaviour
         else
         {
             dialogueStart = false;
+            IsDialogueActive = false;
             dialoguePanel.SetActive(false);
             primeraVezTerminada = true;
             LineIndex = 0;
@@ -126,6 +130,7 @@ public class Dialogos : MonoBehaviour
         else
         {
             dialogueStart = false;
+            IsDialogueActive = false;
             dialoguePanel.SetActive(false);
             LineIndex = 0;
             player.SetParalisisDialogo(false);
