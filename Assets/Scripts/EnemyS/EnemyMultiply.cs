@@ -1,6 +1,10 @@
 using UnityEngine;
 using System;
+using TheLastRonin.Enemies.Core;
+using TheLastRonin.UI;
 
+namespace TheLastRonin.Enemies.Types
+{
 public class EnemyMultiply : EnemyBase
 {
 
@@ -19,8 +23,9 @@ public class EnemyMultiply : EnemyBase
     public static event Action OnEnemySplit;
     public static event Action OnEnemyMultiplyDeath;
 
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         GameObject player = GameObject.FindWithTag("Player");
 
         if (player != null)
@@ -126,4 +131,5 @@ public class EnemyMultiply : EnemyBase
             }
         }
     }
+}
 }

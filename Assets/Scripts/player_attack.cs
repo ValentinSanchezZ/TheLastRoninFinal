@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using TheLastRonin.Enemies.Core;
 public class player_attack : MonoBehaviour
 {
   [SerializeField]  float damage =1f;

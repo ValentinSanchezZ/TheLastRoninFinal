@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using TheLastRonin.Player;
     public enum TipoDesbloqueo
     {
         Ninguno,
@@ -8,6 +9,10 @@ using TMPro;
         CambioMundo,
         Dash,
     }
+
+namespace TheLastRonin.Tutoriales
+{
+    
 public class Tutoriales : MonoBehaviour
 {
     
@@ -82,4 +87,5 @@ public class Tutoriales : MonoBehaviour
             
         }
     }
+}
 }

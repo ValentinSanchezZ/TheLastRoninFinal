@@ -1,5 +1,9 @@
 using UnityEngine;
 
+namespace TheLastRonin.CameraRaycast
+{
+    
+
 public class CamaraRaycast : MonoBehaviour
 {
     public Vector3 hitPoint;
@@ -26,4 +30,5 @@ public class CamaraRaycast : MonoBehaviour
             Debug.DrawRay(ray.origin, ray.direction * debugRayDistance, Color.yellow);
         }
     }
+}
 }

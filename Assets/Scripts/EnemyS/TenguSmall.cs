@@ -1,6 +1,10 @@
 using UnityEngine;
 using System;
+using TheLastRonin.Enemies.Core;
+using TheLastRonin.UI;
 
+namespace TheLastRonin.Enemies.Types
+{
 public class TenguSmoll : EnemyBase
 {
     [SerializeField] private float moveSpeed = 5f;
@@ -47,4 +51,5 @@ public class TenguSmoll : EnemyBase
             }
         }
     }
+}
 }

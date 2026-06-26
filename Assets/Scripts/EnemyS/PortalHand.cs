@@ -1,5 +1,7 @@
 using UnityEngine;
 
+namespace TheLastRonin.Enemies.Spawning
+{
 public class PortalHand : MonoBehaviour
 {
     [SerializeField] private Animator handAnimator;
@@ -11,4 +13,5 @@ public class PortalHand : MonoBehaviour
             handAnimator.SetTrigger("enter");
         }
     }
+}
 }

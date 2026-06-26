@@ -1,6 +1,11 @@
 using UnityEngine;
+using TheLastRonin.Player;
+using TheLastRonin.CameraRaycast;
 
-public class CHUTER : MonoBehaviour
+namespace TheLastRonin.Combat
+{
+    
+public class Shooter : MonoBehaviour
 {
     [Header("Referencias")]
     [SerializeField] private Transform firePoint;
@@ -47,5 +52,6 @@ public class CHUTER : MonoBehaviour
     {
         rb.linearVelocity = direction * shootForce;
     }
+}
 }
 }

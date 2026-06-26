@@ -1,4 +1,14 @@
 using UnityEngine;
+using TheLastRonin.UI;
+using TheLastRonin.World;
+using TheLastRonin.Enemies.Core;
+using TheLastRonin.World.Traps;
+using TheLastRonin.UI;
+using TheLastRonin.Enemies.Types;
+
+namespace TheLastRonin.Manager
+{
+
 
 public class GameManager : MonoBehaviour
 {
@@ -70,4 +80,5 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("Parálisis: " + active);
     }
+}
 }

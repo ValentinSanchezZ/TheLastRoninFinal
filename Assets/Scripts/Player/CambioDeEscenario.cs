@@ -1,6 +1,10 @@
 using UnityEngine;
 using System;
+using TheLastRonin.Player;
 
+namespace TheLastRonin.World
+{
+  
 public class CambioDeEscenario : MonoBehaviour
 {
     [SerializeField] private Animator Transicion;
@@ -120,5 +124,6 @@ public class CambioDeEscenario : MonoBehaviour
     {
         p.Play(true);
     }
+}
 }
 }

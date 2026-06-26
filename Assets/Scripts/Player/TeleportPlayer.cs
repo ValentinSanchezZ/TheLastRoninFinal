@@ -1,4 +1,9 @@
 using UnityEngine;
+using TheLastRonin.UI;
+
+namespace TheLastRonin.World
+{
+    
 
 public class TeleportPlayer : MonoBehaviour
 {
@@ -16,5 +21,6 @@ public class TeleportPlayer : MonoBehaviour
 
         animationTP.ConfigurarTeleport(playerRoot, destino);
     }
+}
 }
 }

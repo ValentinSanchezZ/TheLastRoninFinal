@@ -1,5 +1,8 @@
 using UnityEngine;
+using TheLastRonin.UI;
 
+namespace TheLastRonin.Enemies.Combat
+{
 public class EnemysBullet : MonoBehaviour
 {
     [SerializeField] private float speed = 15f;
@@ -40,5 +43,6 @@ public class EnemysBullet : MonoBehaviour
             Destroy(gameObject);
         }
     }
+}
 }
 

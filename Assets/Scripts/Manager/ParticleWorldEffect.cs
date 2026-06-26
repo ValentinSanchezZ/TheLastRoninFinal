@@ -1,6 +1,10 @@
 using System.Security;
 using UnityEngine;
+using TheLastRonin.World;
 
+namespace TheLastRonin.Manager
+{
+ 
 public class ParticleWorldEffect : MonoBehaviour
 {
     [SerializeField] private WorldType particleWorld;
@@ -60,4 +64,5 @@ public class ParticleWorldEffect : MonoBehaviour
         
         particleLight.color = sameWorld ? espiritualLightColor : terrenalLightColor;
     }
+}
 }

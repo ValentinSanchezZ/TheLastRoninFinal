@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace TheLastRonin.Dialogue
+{
+    
 public class DialogoDelete : MonoBehaviour
 {
     [SerializeField] private GameObject dialogoNuevo;
@@ -15,4 +18,5 @@ public class DialogoDelete : MonoBehaviour
         }
 }
 
+}
 }

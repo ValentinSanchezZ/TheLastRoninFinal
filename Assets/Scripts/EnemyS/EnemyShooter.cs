@@ -1,6 +1,10 @@
 using UnityEngine;
 using System;
+using TheLastRonin.Enemies.Core;
+using TheLastRonin.Enemies.Combat;
 
+namespace TheLastRonin.Enemies.Types
+{
 public class EnemyShooter : EnemyBase
 {
     [SerializeField] private Transform target;
@@ -75,4 +79,5 @@ public class EnemyShooter : EnemyBase
             bulletScript.Setup(shootDirection);
         }
     }
+}
 }

@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+namespace TheLastRonin.Player
+{
+
 public class PlatformMovement : MonoBehaviour
 {
     [SerializeField] private GameObject[] PuntosRuta;
@@ -28,4 +31,5 @@ public class PlatformMovement : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, PuntosRuta[waypontsIndex].transform.position, plataformSpeed*Time.deltaTime);
     }
     
+}
 }

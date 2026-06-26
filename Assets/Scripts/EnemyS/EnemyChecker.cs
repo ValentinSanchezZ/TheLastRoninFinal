@@ -1,5 +1,7 @@
 using UnityEngine;
 
+namespace TheLastRonin.Enemies.Core
+{
 public class EnemyChecker : MonoBehaviour
 {
     [Header("Objetos")]
@@ -48,4 +50,5 @@ public class EnemyChecker : MonoBehaviour
             barrera.SetActive(false);
         }
     }
+}
 }

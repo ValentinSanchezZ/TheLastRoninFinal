@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using TheLastRonin.Player;
 
 public enum TipoBloqueo
 {
@@ -9,6 +10,9 @@ public enum TipoBloqueo
     CambioMundo,
     Dash,
 }
+
+namespace TheLastRonin.PlayerControl
+{
 
 public class BlockAction : MonoBehaviour
 {
@@ -91,4 +95,5 @@ public class BlockAction : MonoBehaviour
         }
     }
 
+}
 }

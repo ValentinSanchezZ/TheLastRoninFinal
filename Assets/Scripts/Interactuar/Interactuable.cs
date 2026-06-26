@@ -1,5 +1,7 @@
 using UnityEngine;
 
+namespace TheLastRonin.Interaction
+{
 public class Interactuable : MonoBehaviour
 {
    
@@ -10,5 +12,7 @@ public class Interactuable : MonoBehaviour
     {
         return textoDeInteraccion;
     }
+}
+  
 }
 

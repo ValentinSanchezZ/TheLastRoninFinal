@@ -1,5 +1,7 @@
 using UnityEngine;
 
+namespace TheLastRonin.Combat
+{
 public class KUNAI : MonoBehaviour
 {
     [SerializeField] private float lifeTime = 5f;
@@ -82,4 +84,5 @@ public class KUNAI : MonoBehaviour
             Destroy(effect, 2f);
         }
     }
+}
 }

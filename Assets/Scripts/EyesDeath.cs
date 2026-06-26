@@ -1,5 +1,7 @@
 using UnityEngine;
 
+namespace TheLastRonin.Enemies.Types
+{
 public class EyesDeath : MonoBehaviour
 {
     [SerializeField] bool IsPlayerRanger;
@@ -26,4 +28,5 @@ public class EyesDeath : MonoBehaviour
             IsPlayerRanger = false;
         }
     }
+}
 }

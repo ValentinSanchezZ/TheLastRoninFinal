@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+namespace TheLastRonin.Enemies.Spawning
+{
 public class SummonEnemy : MonoBehaviour
 {
     [Header("Enemy")]
@@ -37,4 +39,5 @@ public class SummonEnemy : MonoBehaviour
             }
         }
     }
+}
 }

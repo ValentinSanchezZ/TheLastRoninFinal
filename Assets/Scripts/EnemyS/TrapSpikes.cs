@@ -1,6 +1,10 @@
 using UnityEngine;
 using System;
+using TheLastRonin.UI;
+using TheLastRonin.Player;
 
+namespace TheLastRonin.World.Traps
+{
 public class TrapSpikes : MonoBehaviour
 {
     [SerializeField] private float damageTrap = 10f;
@@ -22,6 +26,7 @@ public class TrapSpikes : MonoBehaviour
         }
     }
     }
+}
 }
 
 

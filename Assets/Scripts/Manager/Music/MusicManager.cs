@@ -1,6 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using TheLastRonin.Audio;
+
+namespace TheLastRonin.Manager
+{
+    
 
 public class MusicManager : MonoBehaviour
 {
@@ -111,4 +116,5 @@ public class MusicManager : MonoBehaviour
 
     audioSource.volume = musicVolume;
     }
+}
 }

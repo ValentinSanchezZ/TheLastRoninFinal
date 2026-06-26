@@ -1,5 +1,8 @@
 using UnityEngine;
+using TheLastRonin.Manager;
 
+namespace TheLastRonin.Audio
+{
 public class MusicZone : MonoBehaviour
 {
     public AudioClip terrenalMusic;
@@ -12,4 +15,5 @@ public class MusicZone : MonoBehaviour
 
         MusicManager.Instance.EnterZone(this);
     }
+}
 }

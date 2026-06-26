@@ -1,7 +1,9 @@
 using GLTFast.Schema;
 using UnityEngine;
 
-public class picap_vida : MonoBehaviour
+namespace TheLastRonin.Gameplay
+{
+public class pickup_vida : MonoBehaviour
 {
     [SerializeField] private int healAmount = 1;
 
@@ -15,4 +17,5 @@ public class picap_vida : MonoBehaviour
             Destroy(gameObject);
         }
     }
+}
 }

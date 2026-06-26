@@ -1,6 +1,9 @@
 using UnityEngine;
 using System;
+using TheLastRonin.Player;
 
+namespace TheLastRonin.Enemies.Types
+{
 public class EnemyParalize : MonoBehaviour
 {
     [SerializeField] private Animator Paralyze;
@@ -40,4 +43,5 @@ public class EnemyParalize : MonoBehaviour
             OnPlayerParalyzed?.Invoke(false);
         }
     }
+}
 }

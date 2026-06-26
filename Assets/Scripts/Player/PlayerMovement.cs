@@ -2,6 +2,10 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+namespace TheLastRonin.Player
+{
+    
+
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Configuracion de Datos")]
@@ -187,4 +191,6 @@ public class PlayerMovement : MonoBehaviour
 
     Rb.AddForce(direction * knockbackForce, ForceMode.Impulse);
 }
+}
+   
 }

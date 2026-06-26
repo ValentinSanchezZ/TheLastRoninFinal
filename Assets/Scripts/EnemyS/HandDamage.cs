@@ -1,5 +1,8 @@
 using UnityEngine;
+using TheLastRonin.UI;
 
+namespace TheLastRonin.Enemies.Combat
+{
 public class HandDamage : MonoBehaviour
 {
     [SerializeField] private float damage = 10f;
@@ -27,4 +30,5 @@ public class HandDamage : MonoBehaviour
             rb.AddForce(direction * knockbackForce, ForceMode.Impulse);
         }
     }
+}
 }

@@ -1,7 +1,11 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using TheLastRonin.Player;
 
+namespace TheLastRonin.Dialogue
+{
+    
 public class DialogosAutomaticos : MonoBehaviour
 {
     [SerializeField] private GameObject dialoguePanel;
@@ -121,4 +125,5 @@ public class DialogosAutomaticos : MonoBehaviour
             Destroy(gameObject);
         }
     }
+}
 }

@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace TheLastRonin.UI
+{
+    
 public class AnimationTP : MonoBehaviour
 {
     private Transform playerActual;
@@ -29,3 +32,5 @@ public class AnimationTP : MonoBehaviour
         }
     }
 }
+}
+

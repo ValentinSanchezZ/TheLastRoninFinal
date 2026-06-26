@@ -1,6 +1,8 @@
 using UnityEngine;
 using System;
 
+namespace TheLastRonin.Enemies.Core
+{
 public abstract class EnemyBase : MonoBehaviour
 {
     [SerializeField] protected float health;
@@ -53,5 +55,6 @@ public abstract class EnemyBase : MonoBehaviour
     public void SetHealth(float newHealth)
 {
     health = newHealth;
+}
 }
 }

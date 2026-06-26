@@ -1,6 +1,9 @@
 using UnityEngine;
 using TMPro;
+using TheLastRonin.Interaction;
 
+namespace TheLastRonin.Dialogue
+{
 public class InteractPanell : MonoBehaviour
 {
     
@@ -53,4 +56,5 @@ public class InteractPanell : MonoBehaviour
             
         }
     }
+}
 }

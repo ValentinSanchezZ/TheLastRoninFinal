@@ -4,6 +4,12 @@ using UnityEngine.VFX;
 using System.Collections;
 using System;
 using UnityEngine.SceneManagement;
+using TheLastRonin.Player;
+
+   
+namespace TheLastRonin.UI
+{
+    
 
 public class HealthBarTest : MonoBehaviour
 {
@@ -154,4 +160,5 @@ public class HealthBarTest : MonoBehaviour
             Debug.LogError("[HealthBarTest] Falta escribir el nombre de la escena (sceneName) en el Inspector para poder reiniciar.");
         }
     }
+}
 }

@@ -1,5 +1,8 @@
 using UnityEngine;
 
+namespace TheLastRonin.Player
+{
+ 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] public bool puedeMoverse = true;
@@ -63,4 +66,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+}
+   
 }
