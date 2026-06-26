@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 using System.Collections;
 using System;
 using UnityEngine.SceneManagement;
@@ -23,6 +24,7 @@ public class HealthBarTest : MonoBehaviour
     [SerializeField] private Color damageColor = Color.red;
     [SerializeField] private Color originalColor;
     [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private VisualEffect damageVFX;
 
     // EVENTOS
     public event Action<float> OnPlayerDamaged;
@@ -70,6 +72,10 @@ public class HealthBarTest : MonoBehaviour
     {
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
+        if (damageVFX != null)
+{
+    damageVFX.Play();
+}
 
         UpdateHealthBar();
 
