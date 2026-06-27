@@ -175,6 +175,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CRATER
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 902f0dcb9d3825148b769ec4c026340f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1734355017127531364, guid: 902f0dcb9d3825148b769ec4c026340f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -985,7 +989,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &270117729
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1018,7 +1022,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.5686275}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.9843137}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4004,7 +4008,7 @@ RectTransform:
   m_Father: {fileID: 250357063}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4506,6 +4510,81 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &448330399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 448330400}
+  - component: {fileID: 448330402}
+  - component: {fileID: 448330401}
+  m_Layer: 5
+  m_Name: Crosshair
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &448330400
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448330399}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1041592255}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 170}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &448330401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448330399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.5686275}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: ad5ba85eff494ac4f9295f8b5ffd29a3, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &448330402
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448330399}
+  m_CullTransparentMesh: 1
 --- !u!4 &450395509 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4020949591668561677, guid: 0c5662691b73db840be2b4fa507be8a2, type: 3}
@@ -4940,9 +5019,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 326eea45c466dfb4d90a92a2034c837c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PuntosRuta:
-  - {fileID: 324510300}
-  - {fileID: 1638975271}
+  puntosRuta: []
   plataformSpeed: 3
   waypontsIndex: 0
 --- !u!64 &491804871
@@ -5490,7 +5567,7 @@ RectTransform:
   m_Father: {fileID: 1845766332}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -5599,11 +5676,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b7286c6b683c0c4ba56b91f999d8cd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  MovSpeed: 4
-  JumpForce: 7.58
-  Rb: {fileID: 561562271}
-  _playerController: {fileID: 0}
-  _animator: {fileID: 561562279}
+  movSpeed: 4
+  jumpForce: 10
+  rb: {fileID: 561562271}
+  playerController: {fileID: 561562278}
+  animator: {fileID: 561562279}
   groundCheck: {fileID: 237683097}
   groundDistance: 1.36
   groundMask:
@@ -5618,7 +5695,7 @@ MonoBehaviour:
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   freeLookCam: {fileID: 1955896856}
-  CamaraMovement: {fileID: 330585546}
+  camaraMovement: {fileID: 330585546}
   knockbackForce: 30
   knockbackDuration: 0.7
   isKnocked: 0
@@ -5643,9 +5720,9 @@ MonoBehaviour:
   firePoint: {fileID: 411747550}
   projectilePrefab: {fileID: 4754396696230354706, guid: e8c65fee69b814645908319278124ac5, type: 3}
   camRay: {fileID: 330585549}
-  animator: {fileID: 0}
+  animator: {fileID: 561562279}
   shootForce: 20
-  _playerController: {fileID: 0}
+  playerController: {fileID: 561562278}
   lastShootTime: 0
 --- !u!65 &561562275
 BoxCollider:
@@ -5905,7 +5982,7 @@ MonoBehaviour:
   colorEspiritual: {r: 0.21084018, g: 0.3136403, b: 0.4339623, a: 1}
   skyboxTerrenal: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   skyboxEspiritual: {fileID: 2100000, guid: 7c172a60c38017741867d18785df1624, type: 2}
-  _playerController: {fileID: 561562278}
+  playerController: {fileID: 0}
 --- !u!1 &755902650
 GameObject:
   m_ObjectHideFlags: 0
@@ -7568,6 +7645,7 @@ MonoBehaviour:
   textoDeInteraccion: Summon Eyes
   cartelInteraccion: {fileID: 0}
   textoUI: {fileID: 0}
+  playerDentro: 0
 --- !u!114 &982373273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8247,9 +8325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 326eea45c466dfb4d90a92a2034c837c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PuntosRuta:
-  - {fileID: 1707272931}
-  - {fileID: 1698683370}
+  puntosRuta: []
   plataformSpeed: 3
   waypontsIndex: 0
 --- !u!64 &1011250828
@@ -8864,6 +8940,7 @@ RectTransform:
   - {fileID: 1175803351}
   - {fileID: 372405522}
   - {fileID: 270117729}
+  - {fileID: 448330400}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -9904,9 +9981,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 326eea45c466dfb4d90a92a2034c837c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PuntosRuta:
-  - {fileID: 1824496429}
-  - {fileID: 1766356749}
+  puntosRuta: []
   plataformSpeed: 3
   waypontsIndex: 0
 --- !u!64 &1251976004
@@ -14181,6 +14256,7 @@ MonoBehaviour:
   textoDeInteraccion: Summon Shooter
   cartelInteraccion: {fileID: 0}
   textoUI: {fileID: 0}
+  playerDentro: 0
 --- !u!1 &1552340563
 GameObject:
   m_ObjectHideFlags: 0
@@ -14524,6 +14600,7 @@ MonoBehaviour:
   textoDeInteraccion: Hablar
   cartelInteraccion: {fileID: 0}
   textoUI: {fileID: 0}
+  playerDentro: 0
 --- !u!1 &1569663516
 GameObject:
   m_ObjectHideFlags: 0
@@ -16553,6 +16630,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e7f40256ad14bc40be8e9cbb8465292, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemigosMuertos: 0
   playerHealth: {fileID: 561562277}
 --- !u!4 &1784774394
 Transform:
@@ -17172,6 +17250,7 @@ MonoBehaviour:
   textoDeInteraccion: Summon Tengu
   cartelInteraccion: {fileID: 0}
   textoUI: {fileID: 0}
+  playerDentro: 0
 --- !u!1 &1845766330
 GameObject:
   m_ObjectHideFlags: 0
@@ -17596,9 +17675,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 326eea45c466dfb4d90a92a2034c837c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PuntosRuta:
-  - {fileID: 1569663516}
-  - {fileID: 366763582}
+  puntosRuta: []
   plataformSpeed: 3
   waypontsIndex: 0
 --- !u!64 &1911603768
@@ -24316,7 +24393,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2004624354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24868,9 +24945,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 326eea45c466dfb4d90a92a2034c837c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PuntosRuta:
-  - {fileID: 506721132}
-  - {fileID: 819525556}
+  puntosRuta: []
   plataformSpeed: 3
   waypontsIndex: 0
 --- !u!64 &2088731636
@@ -26449,6 +26524,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c615fb1e478a248448802758d6df3a44, type: 3}
       propertyPath: m_Name
       value: parcial
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c615fb1e478a248448802758d6df3a44, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1736732056965748195, guid: c615fb1e478a248448802758d6df3a44, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
