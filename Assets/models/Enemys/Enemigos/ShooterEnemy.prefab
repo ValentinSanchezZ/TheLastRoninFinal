@@ -196,5 +196,5 @@ MonoBehaviour:
   shootRange: 15
   fireRate: 5
   lastShootTime: 0
-  EnemyBullet: {fileID: 7942327589463391036, guid: 263a7b1e8f1e05e45a1eaaf6b6e72a93, type: 3}
+  enemyBullet: {fileID: 7942327589463391036, guid: 263a7b1e8f1e05e45a1eaaf6b6e72a93, type: 3}
   firePoint: {fileID: 1713779918473419210}
