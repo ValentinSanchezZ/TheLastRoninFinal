@@ -1,6 +1,8 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+//Hecho por Valentin Sanchez
+
 
 namespace TheLastRonin.Player
 {
@@ -9,11 +11,11 @@ namespace TheLastRonin.Player
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Configuracion de Datos")]
-    [SerializeField] private float MovSpeed = 4.0f;
-    [SerializeField] private float JumpForce = 10.0f;
-    [SerializeField] private Rigidbody Rb;
-    [SerializeField] private PlayerController _playerController;
-    [SerializeField] private Animator _animator;
+    [SerializeField] private float movSpeed = 4.0f;
+    [SerializeField] private float jumpForce = 10.0f;
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private PlayerController playerController;
+    [SerializeField] private Animator animator;
 
     [Header("Configuracion de Salto")]
     [SerializeField] private Transform groundCheck; 
@@ -33,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Configuracion de Camara")]
     [SerializeField] private CinemachineCamera freeLookCam;
-    [SerializeField] private Transform CamaraMovement;
+    [SerializeField] private Transform camaraMovement;
     Vector2 moveDirecton;
 
     [Header("Knockback de daño")]
@@ -48,9 +50,9 @@ public class PlayerMovement : MonoBehaviour
         moveAction.action.Enable(); 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false; 
-        _playerController = GetComponent<PlayerController>();
+        playerController = GetComponent<PlayerController>();
 
-        Rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
 
     void Update()
@@ -74,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Rotación orientada a la cámara
-        if (_playerController.puedeMoverCamara)
+        if (playerController.puedeMoverCamara)
         {
             RotarCamara();
         }
@@ -83,14 +85,14 @@ public class PlayerMovement : MonoBehaviour
         // Reset de velocidad horizontal si no hay input
         if (!isKnocked && moveDirecton == Vector2.zero && (isGrounded || onPlatform))
         {
-            Rb.linearVelocity = new Vector3(0, Rb.linearVelocity.y, 0); 
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0); 
         }
         
         // Dash e Inputs
-        if ( _playerController.desbloqueoDash && Input.GetKey(KeyCode.LeftShift)) Dash();
+        if ( playerController.desbloqueoDash && Input.GetKey(KeyCode.LeftShift)) Dash();
         else ResetSpeed();
 
-        if (_playerController.puedeSaltar && jumpAction.action.WasPerformedThisFrame() && (isGrounded || onPlatform))
+        if (playerController.puedeSaltar && jumpAction.action.WasPerformedThisFrame() && (isGrounded || onPlatform))
         {
             Jump();
         }
@@ -108,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void RotarCamara()
     {
-        float targetAngle = CamaraMovement.eulerAngles.y;
+        float targetAngle = camaraMovement.eulerAngles.y;
         Quaternion targetRotation = Quaternion.Euler(0, targetAngle, 0);
         transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, 10f * Time.deltaTime);
     }
@@ -116,13 +118,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!_playerController.puedeMoverse)
-    {_animator.SetBool("iswalking", false);
-        Rb.linearVelocity = new Vector3(0, Rb.linearVelocity.y, 0);
+        if (!playerController.puedeMoverse)
+    {animator.SetBool("iswalking", false);
+        rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
         return; 
     }
         bool isMoving = moveDirecton.sqrMagnitude > 0.01f && (isGrounded || onPlatform);
-        _animator.SetBool("iswalking", isMoving);
+        animator.SetBool("iswalking", isMoving);
         if (!isKnocked)
         {
             PhysicsMovement(moveDirecton);
@@ -132,38 +134,38 @@ public class PlayerMovement : MonoBehaviour
     void PhysicsMovement(Vector2 direction)
     {
         Vector3 dir = (transform.forward * direction.y) + (transform.right * direction.x);
-        Vector3 targetVelocity = dir.normalized * MovSpeed;
+        Vector3 targetVelocity = dir.normalized * movSpeed;
 
-        Rb.linearVelocity = new Vector3(targetVelocity.x, Rb.linearVelocity.y, targetVelocity.z);
+        rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
     }
 
     void Jump()
     {
-        _animator.SetTrigger("jump");
+        animator.SetTrigger("jump");
         if (transform.parent != null)
         {
         transform.SetParent(null);
         }
-        if (Rb.linearVelocity.y < 0) 
+        if (rb.linearVelocity.y < 0) 
         {
-        Rb.linearVelocity = new Vector3(Rb.linearVelocity.x, 0, Rb.linearVelocity.z);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
         }
-        Rb.AddForce(Vector3.up * JumpForce, ForceMode.VelocityChange);
+        rb.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
     }
 
     void Dash()
     {
-     _animator.SetBool("isrunning", true);
-        MovSpeed = 9.0f; 
+     animator.SetBool("isrunning", true);
+        movSpeed = 9.0f; 
         freeLookCam.Lens.FieldOfView = 80.0f;
     }
 
     void ResetSpeed()
     {
-        _animator.SetBool("isrunning", false);
+        animator.SetBool("isrunning", false);
 
 
-        MovSpeed = 4.0f;
+        movSpeed = 4.0f;
         freeLookCam.Lens.FieldOfView = 70.0f;
     }
 
@@ -187,9 +189,9 @@ public class PlayerMovement : MonoBehaviour
 
     direction.y = 0;
 
-    Rb.linearVelocity = Vector3.zero;
+    rb.linearVelocity = Vector3.zero;
 
-    Rb.AddForce(direction * knockbackForce, ForceMode.Impulse);
+    rb.AddForce(direction * knockbackForce, ForceMode.Impulse);
 }
 }
    

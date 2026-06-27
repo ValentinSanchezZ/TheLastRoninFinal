@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using TheLastRonin.UI;
 using TheLastRonin.Player;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.World.Traps
 {

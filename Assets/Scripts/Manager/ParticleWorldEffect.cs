@@ -1,6 +1,7 @@
 using System.Security;
 using UnityEngine;
 using TheLastRonin.World;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Manager
 {
@@ -22,12 +23,12 @@ public class ParticleWorldEffect : MonoBehaviour
     [SerializeField] private Color terrenalLightColor = Color.magenta;
     private void OnEnable()
     {
-       CambioDeEscenario.OnWorldChanged += ChangeParticle; 
+       WorldChanger.OnWorldChanged += ChangeParticle; 
     }
 
     private void OnDisable()
     {
-       CambioDeEscenario.OnWorldChanged -= ChangeParticle; 
+       WorldChanger.OnWorldChanged -= ChangeParticle; 
     }
 
     void ChangeParticle(WorldType currentWorld)

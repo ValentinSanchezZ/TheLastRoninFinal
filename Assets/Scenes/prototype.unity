@@ -5706,7 +5706,7 @@ MonoBehaviour:
   damageColor: {r: 1, g: 0, b: 0, a: 1}
   originalColor: {r: 0, g: 0, b: 0, a: 0}
   playerMovement: {fileID: 561562272}
-  damageVFX: {fileID: 0}
+  damageVFX: {fileID: 1372531706}
 --- !u!114 &561562278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7566,6 +7566,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textoDeInteraccion: Summon Eyes
+  cartelInteraccion: {fileID: 0}
+  textoUI: {fileID: 0}
 --- !u!114 &982373273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7578,8 +7580,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a9566a922a9ad447bfcd6062ff56876, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 0}
-  puntosAparicion: []
+  enemyPrefab: {fileID: 2595446919633743822, guid: 44535aaaa0ea71a449eee0d09cd184d5, type: 3}
+  puntosAparicion:
+  - {fileID: 0}
   invocarSoloUnaVez: 1
 --- !u!65 &982373274
 BoxCollider:
@@ -11835,6 +11838,11 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!2083052967 &1372531706 stripped
+VisualEffect:
+  m_CorrespondingSourceObject: {fileID: 3945648674688735644, guid: 0c5662691b73db840be2b4fa507be8a2, type: 3}
+  m_PrefabInstance: {fileID: 1137909042}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1375590017
 Mesh:
   m_ObjectHideFlags: 0
@@ -14154,8 +14162,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a9566a922a9ad447bfcd6062ff56876, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 0}
-  puntosAparicion: []
+  enemyPrefab: {fileID: 7786943399570718178, guid: 567f6f4abf4c72843b951647abd3c8c1, type: 3}
+  puntosAparicion:
+  - {fileID: 867949327}
   invocarSoloUnaVez: 1
 --- !u!114 &1531190752
 MonoBehaviour:
@@ -14170,6 +14179,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textoDeInteraccion: Summon Shooter
+  cartelInteraccion: {fileID: 0}
+  textoUI: {fileID: 0}
 --- !u!1 &1552340563
 GameObject:
   m_ObjectHideFlags: 0
@@ -14511,6 +14522,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textoDeInteraccion: Hablar
+  cartelInteraccion: {fileID: 0}
+  textoUI: {fileID: 0}
 --- !u!1 &1569663516
 GameObject:
   m_ObjectHideFlags: 0
@@ -16804,7 +16817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a9566a922a9ad447bfcd6062ff56876, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 0}
+  enemyPrefab: {fileID: 4442256676778783511, guid: 58ca5f1f91d89ea4091ec668aaf6a415, type: 3}
   puntosAparicion: []
   invocarSoloUnaVez: 1
 --- !u!65 &1836560742
@@ -17157,6 +17170,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textoDeInteraccion: Summon Tengu
+  cartelInteraccion: {fileID: 0}
+  textoUI: {fileID: 0}
 --- !u!1 &1845766330
 GameObject:
   m_ObjectHideFlags: 0

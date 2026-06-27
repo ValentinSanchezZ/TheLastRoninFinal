@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using TheLastRonin.Audio;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Manager
 {
@@ -15,20 +16,20 @@ public class MusicManager : MonoBehaviour
     public AudioSource audioSource;
 
     [Header("Volume")]
-[Range(0f, 1f)]
-[SerializeField] private float musicVolume = 0.3f;
+    [Range(0f, 1f)]
+    [SerializeField] private float musicVolume = 0.3f;
 
     [Header("Fade")]
-    public float fadeDuration = 1f;
+   [SerializeField] private float fadeDuration = 1f;
 
     [Header("Default Music (Menu / sin zona)")]
-    public AudioClip defaultTerrenalMusic;
-    public AudioClip defaultSpiritualMusic;
+    [SerializeField] private AudioClip defaultTerrenalMusic;
+    [SerializeField] private AudioClip defaultSpiritualMusic;
 
-    private MusicZone currentZone;
-    private bool spiritualWorld;
-    private AudioClip currentClip;
-    private Coroutine fadeCoroutine;
+    [SerializeField] private MusicZone currentZone;
+    [SerializeField] private bool spiritualWorld;
+    [SerializeField] private AudioClip currentClip;
+    [SerializeField] private Coroutine fadeCoroutine;
 
     void Awake()
     {

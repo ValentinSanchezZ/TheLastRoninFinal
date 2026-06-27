@@ -1,5 +1,6 @@
 using UnityEngine;
 using TheLastRonin.UI;
+//Hecho por Valentin Sanchez y Guido Barberinni
 
 namespace TheLastRonin.Enemies.Combat
 {

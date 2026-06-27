@@ -16,7 +16,7 @@ namespace TheLastRonin.PlayerControl
 
 public class BlockAction : MonoBehaviour
 {
-    [SerializeField] private PlayerController _playerController;
+    [SerializeField] private PlayerController playerController;
 
     [SerializeField] private TipoBloqueo bloqueo;
 
@@ -29,29 +29,29 @@ public class BlockAction : MonoBehaviour
             {
                 case TipoBloqueo.Disparo:
 
-                    _playerController.desbloqueoDisparo = false;
-                    _playerController.puedeDisparar = false;
+                    playerController.desbloqueoDisparo = false;
+                    playerController.puedeDisparar = false;
 
                     break;
 
                 case TipoBloqueo.Salto:
 
-                    _playerController.desbloqueoSalto = false;
-                    _playerController.puedeSaltar = false;
+                    playerController.desbloqueoSalto = false;
+                    playerController.puedeSaltar = false;
 
                     break;
 
                 case TipoBloqueo.CambioMundo:
 
-                    _playerController.desbloqueoCambioMundo = false;
-                    _playerController.puedeCambiarMundo = false;
+                    playerController.desbloqueoCambioMundo = false;
+                    playerController.puedeCambiarMundo = false;
 
                     break;
 
                 case TipoBloqueo.Dash:
 
-                    _playerController.desbloqueoDash = false;
-                    _playerController.puedeDashear = false;
+                    playerController.desbloqueoDash = false;
+                    playerController.puedeDashear = false;
 
                     break;
             }
@@ -66,29 +66,29 @@ public class BlockAction : MonoBehaviour
             {
                 case TipoBloqueo.Disparo:
 
-                    _playerController.desbloqueoDisparo = true;
-                    _playerController.puedeDisparar = true;
+                    playerController.desbloqueoDisparo = true;
+                    playerController.puedeDisparar = true;
 
                     break;
 
                 case TipoBloqueo.Salto:
 
-                    _playerController.desbloqueoSalto = true;
-                    _playerController.puedeSaltar = true;
+                    playerController.desbloqueoSalto = true;
+                    playerController.puedeSaltar = true;
 
                     break;
 
                 case TipoBloqueo.CambioMundo:
 
-                    _playerController.desbloqueoCambioMundo = true;
-                    _playerController.puedeCambiarMundo = true;
+                    playerController.desbloqueoCambioMundo = true;
+                    playerController.puedeCambiarMundo = true;
 
                     break;
 
                 case TipoBloqueo.Dash:
 
-                    _playerController.desbloqueoDash = true;
-                    _playerController.puedeDashear = true;
+                    playerController.desbloqueoDash = true;
+                    playerController.puedeDashear = true;
 
                     break;
             }

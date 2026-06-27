@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Enemies.Core
 {

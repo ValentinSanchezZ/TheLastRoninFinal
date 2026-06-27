@@ -1,6 +1,7 @@
 using UnityEngine;
 using TheLastRonin.Player;
 using TheLastRonin.CameraRaycast;
+//Hecho por Valentin Sanchez y Guido Barberinni
 
 namespace TheLastRonin.Combat
 {
@@ -15,18 +16,18 @@ public class Shooter : MonoBehaviour
 
     [Header("Datos")]
     [SerializeField] private float shootForce = 20f;
-    [SerializeField] private PlayerController _playerController;
+    [SerializeField] private PlayerController playerController;
     [SerializeField] private float lastShootTime;
 
     void Start()
     {
         animator = GetComponent<Animator>();
-        _playerController = GetComponent<PlayerController>();
+        playerController = GetComponent<PlayerController>();
     }
 
     private void Update()
     {
-        if (_playerController.puedeDisparar && Input.GetMouseButtonDown(0))
+        if (playerController.puedeDisparar && Input.GetMouseButtonDown(0))
         {
             Shoot();
 

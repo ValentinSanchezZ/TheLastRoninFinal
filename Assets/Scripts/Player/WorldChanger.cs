@@ -1,11 +1,12 @@
 using UnityEngine;
 using System;
 using TheLastRonin.Player;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.World
 {
   
-public class CambioDeEscenario : MonoBehaviour
+public class WorldChanger : MonoBehaviour
 {
     [SerializeField] private Animator Transicion;
     [SerializeField] private WorldType currentWorld = WorldType.Terrenal;
@@ -20,7 +21,7 @@ public class CambioDeEscenario : MonoBehaviour
     [SerializeField] private Material skyboxTerrenal;
     [SerializeField] private Material skyboxEspiritual;
 
-    [SerializeField] private PlayerController _playerController;
+    [SerializeField] private PlayerController playerController;
 
     // EVENTO
     public static event Action<WorldType> OnWorldChanged;
@@ -36,8 +37,8 @@ public class CambioDeEscenario : MonoBehaviour
 
     void Update()
     {
-        if (_playerController != null &&
-            _playerController.puedeCambiarMundo &&
+        if (playerController != null &&
+            playerController.puedeCambiarMundo &&
             Input.GetKeyDown(KeyCode.E))
         {
             Transicion.SetTrigger("IniciarTransicion");

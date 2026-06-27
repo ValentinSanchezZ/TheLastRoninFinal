@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using TheLastRonin.Dialogue;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Interaction
 {
@@ -14,7 +15,7 @@ namespace TheLastRonin.Interaction
         [SerializeField] private GameObject cartelInteraccion;
         [SerializeField] private TMP_Text textoUI;
 
-        private bool playerDentro;
+        [SerializeField] private bool playerDentro;
 
         private void OnTriggerEnter(Collider other)
         {
@@ -24,7 +25,7 @@ namespace TheLastRonin.Interaction
             playerDentro = true;
             textoUI.text = textoDeInteraccion;
 
-            if (!Dialogos.IsDialogueActive)
+            if (!Dialogues.IsDialogueActive)
                 cartelInteraccion.SetActive(true);
         }
 
@@ -41,7 +42,7 @@ namespace TheLastRonin.Interaction
         {
             if (playerDentro)
             {
-                cartelInteraccion.SetActive(!Dialogos.IsDialogueActive);
+                cartelInteraccion.SetActive(!Dialogues.IsDialogueActive);
             }
         }
 

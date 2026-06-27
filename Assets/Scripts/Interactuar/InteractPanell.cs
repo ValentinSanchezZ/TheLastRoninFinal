@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using TheLastRonin.Interaction;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Dialogue
 {

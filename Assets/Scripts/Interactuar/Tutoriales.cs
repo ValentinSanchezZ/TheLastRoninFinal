@@ -1,6 +1,8 @@
 using UnityEngine;
 using TMPro;
 using TheLastRonin.Player;
+//Hecho por Valentin Sanchez
+
     public enum TipoDesbloqueo
     {
         Ninguno,
@@ -21,7 +23,7 @@ public class Tutoriales : MonoBehaviour
     [SerializeField] private TMP_Text interactText;
     [SerializeField, TextArea(3, 3)] private string[] interactLines;
     [SerializeField] private bool visto = false;
-    [SerializeField] private PlayerController _playerController;
+    [SerializeField] private PlayerController playerController;
     [SerializeField] private TipoDesbloqueo desbloqueo;
 
     // Update is called once per frame
@@ -56,23 +58,23 @@ public class Tutoriales : MonoBehaviour
         switch (desbloqueo)
         {
             case TipoDesbloqueo.Disparo:
-                _playerController.desbloqueoDisparo = true;
-                _playerController.puedeDisparar = true;
+                playerController.desbloqueoDisparo = true;
+                playerController.puedeDisparar = true;
                 break;
 
             case TipoDesbloqueo.Salto:
-                _playerController.desbloqueoSalto = true;
-                _playerController.puedeSaltar = true;
+                playerController.desbloqueoSalto = true;
+                playerController.puedeSaltar = true;
                 break;
 
             case TipoDesbloqueo.CambioMundo:
-                _playerController.desbloqueoCambioMundo = true;
-                _playerController.puedeCambiarMundo = true;
+                playerController.desbloqueoCambioMundo = true;
+                playerController.puedeCambiarMundo = true;
                 break;
 
             case TipoDesbloqueo.Dash:
-                _playerController.desbloqueoDash = true;
-                _playerController.puedeDashear = true;
+                playerController.desbloqueoDash = true;
+                playerController.puedeDashear = true;
                 break;
         }
     }

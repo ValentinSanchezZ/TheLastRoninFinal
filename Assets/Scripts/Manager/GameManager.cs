@@ -5,6 +5,7 @@ using TheLastRonin.Enemies.Core;
 using TheLastRonin.World.Traps;
 using TheLastRonin.UI;
 using TheLastRonin.Enemies.Types;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Manager
 {
@@ -12,7 +13,7 @@ namespace TheLastRonin.Manager
 
 public class GameManager : MonoBehaviour
 {
-    private int enemigosMuertos;
+    [SerializeField] private int enemigosMuertos;
 
     [SerializeField] private HealthBarTest playerHealth;
 
@@ -26,7 +27,7 @@ public class GameManager : MonoBehaviour
         EnemyBase.OnAnyEnemyDeath += EnemyKilled;
 
         // MUNDO
-        CambioDeEscenario.OnWorldChanged += WorldChanged;
+        WorldChanger.OnWorldChanged += WorldChanged;
 
         // TRAMPAS
         TrapSpikes.OnTrapTriggered += TrapActivated;
@@ -42,7 +43,7 @@ public class GameManager : MonoBehaviour
 
         EnemyBase.OnAnyEnemyDeath -= EnemyKilled;
 
-        CambioDeEscenario.OnWorldChanged -= WorldChanged;
+        WorldChanger.OnWorldChanged -= WorldChanged;
 
         TrapSpikes.OnTrapTriggered -= TrapActivated;
 

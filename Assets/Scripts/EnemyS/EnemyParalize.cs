@@ -1,12 +1,13 @@
 using UnityEngine;
 using System;
 using TheLastRonin.Player;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Enemies.Types
 {
 public class EnemyParalize : MonoBehaviour
 {
-    [SerializeField] private Animator Paralyze;
+    [SerializeField] private Animator paralyze;
     [SerializeField] private PlayerController player;
 
     // EVENTO

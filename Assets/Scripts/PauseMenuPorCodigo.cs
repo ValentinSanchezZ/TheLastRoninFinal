@@ -3,11 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenuPorCodigo : MonoBehaviour
 {
-    public static bool juegoPausado = false;
-    private bool mostrarOpciones = false;
+    [SerializeField] public static bool juegoPausado = false;
+    [SerializeField] private bool mostrarOpciones = false;
 
-    private float volumen = 1f;
-    private float brillo = 0.5f; // 0.5f es el 50% (Estado neutral)
+    [SerializeField] private float volumen = 1f;
+    [SerializeField] private float brillo = 0.5f; // 0.5f es el 50% (Estado neutral)
 
     [Header("Imágenes para los Botones (Inspector)")]
     [SerializeField] private Texture2D imagenBotonNormal;

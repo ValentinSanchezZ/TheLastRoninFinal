@@ -2,11 +2,12 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using TheLastRonin.Player;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Dialogue
 {
    
-public class Dialogos : MonoBehaviour
+public class Dialogues : MonoBehaviour
 {
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
@@ -15,12 +16,12 @@ public class Dialogos : MonoBehaviour
     
     [SerializeField, TextArea(5, 7)] private string[] dialogueLines;
     [SerializeField, TextArea(5, 7)] private string[] dialogueLinesExtra;
-    [SerializeField] bool IsPlayerRanger;
-    public static bool IsDialogueActive;
-    [SerializeField] bool dialogueStart;
-    [SerializeField] bool primeraVezTerminada = false;
-    [SerializeField] int LineIndex;
-    [SerializeField] float typingTime = 0.05f;
+    [SerializeField] private bool IsPlayerRanger;
+    [SerializeField] public static bool IsDialogueActive;
+    [SerializeField] private bool dialogueStart;
+    [SerializeField] private bool primeraVezTerminada = false;
+    [SerializeField] private int LineIndex;
+    [SerializeField] private float typingTime = 0.05f;
 
     void Update()
     {

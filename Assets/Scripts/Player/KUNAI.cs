@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace TheLastRonin.Combat
 {
-public class KUNAI : MonoBehaviour
+public class Kunai : MonoBehaviour
 {
     [SerializeField] private float lifeTime = 5f;
     [SerializeField] private float damageAmount = 2f;

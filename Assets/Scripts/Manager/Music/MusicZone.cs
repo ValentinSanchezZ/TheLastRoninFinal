@@ -1,5 +1,6 @@
 using UnityEngine;
 using TheLastRonin.Manager;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Audio
 {

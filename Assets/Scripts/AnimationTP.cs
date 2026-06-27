@@ -1,12 +1,13 @@
 using UnityEngine;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.UI
 {
     
 public class AnimationTP : MonoBehaviour
 {
-    private Transform playerActual;
-    private Transform destinoActual;
+   [SerializeField] private Transform destinoActual;
+   [SerializeField] private Transform playerActual;
 
     public void ConfigurarTeleport(Transform player, Transform destino)
     {

@@ -1533,7 +1533,8 @@ MonoBehaviour:
     - outputSlot: {fileID: 8926484042661614894}
       inputSlot: {fileID: 8926484042661614900}
     position: {x: 453, y: -783}
-    expandedSlots: []
+    expandedSlots:
+    - {fileID: 8926484042661614892}
     expanded: 1
     supecollapsed: 0
 --- !u!114 &8926484042661614892

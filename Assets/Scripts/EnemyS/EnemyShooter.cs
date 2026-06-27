@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using TheLastRonin.Enemies.Core;
 using TheLastRonin.Enemies.Combat;
+//Hecho por Valentin Sanchez y Guido Barberinni
 
 namespace TheLastRonin.Enemies.Types
 {
@@ -11,7 +12,7 @@ public class EnemyShooter : EnemyBase
     [SerializeField] private float shootRange = 10f;
     [SerializeField] private float fireRate = 1f;
     [SerializeField] private float lastShootTime = 0f;
-    [SerializeField] private GameObject EnemyBullet;
+    [SerializeField] private GameObject enemyBullet;
     [SerializeField] private Transform firePoint;
 
     // EVENTOS
@@ -66,7 +67,7 @@ public class EnemyShooter : EnemyBase
         OnEnemyShoot?.Invoke();
 
         GameObject projectile = Instantiate(
-            EnemyBullet,
+            enemyBullet,
             firePoint.position,
             firePoint.rotation
         );

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TheLastRonin.Gameplay
 {
-public class pickup_vida : MonoBehaviour
+public class PickupHealth : MonoBehaviour
 {
     [SerializeField] private int healAmount = 1;
 

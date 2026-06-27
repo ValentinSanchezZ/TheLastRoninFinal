@@ -1,13 +1,14 @@
 using UnityEngine;
+//Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Enemies.Types
 {
 public class EyesDeath : MonoBehaviour
 {
-    [SerializeField] bool IsPlayerRanger;
+    [SerializeField] bool isPlayerRanger;
     void Update()
     {
-        if (IsPlayerRanger && Input.GetKeyDown(KeyCode.F))
+        if (isPlayerRanger && Input.GetKeyDown(KeyCode.F))
         {
             Destroy(gameObject);
         }
@@ -16,7 +17,7 @@ public class EyesDeath : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            IsPlayerRanger = true;
+            isPlayerRanger = true;
         }
 
     }
@@ -25,7 +26,7 @@ public class EyesDeath : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            IsPlayerRanger = false;
+            isPlayerRanger = false;
         }
     }
 }
