@@ -20,7 +20,7 @@ public class HealthBarTest : MonoBehaviour
     [Header("UI")]
     [SerializeField] private Slider healthSlider;
     [SerializeField] private string sceneName;
-
+        [SerializeField] private GameObject losesceen;   
     [Header("Test")]
     [SerializeField] private float testAmount = 10f;
     [SerializeField] private Animator animator;
@@ -153,7 +153,8 @@ public class HealthBarTest : MonoBehaviour
         
         if (!string.IsNullOrEmpty(sceneName))
         {
-            SceneManager.LoadScene(sceneName);
+           // SceneManager.LoadScene(sceneName);
+           losesceen.SetActive(true);
         }
         else
         {
