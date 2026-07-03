@@ -3,7 +3,9 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenuPorCodigo : MonoBehaviour
 {
-    [SerializeField] public static bool juegoPausado = false;
+    // CORRECCIÓN: Quitamos [SerializeField] porque no funciona con 'static'
+    public static bool juegoPausado = false;
+
     [SerializeField] private bool mostrarOpciones = false;
 
     [SerializeField] private float volumen = 1f;
@@ -11,8 +13,8 @@ public class PauseMenuPorCodigo : MonoBehaviour
 
     [Header("Imágenes para los Botones (Inspector)")]
     [SerializeField] private Texture2D imagenBotonNormal;
-    [SerializeField] private Texture2D imagenBotonHover;   
-    [SerializeField] private Texture2D imagenBotonClick;   
+    [SerializeField] private Texture2D imagenBotonHover;
+    [SerializeField] private Texture2D imagenBotonClick;
 
     private Texture2D texturaFondoNegro;
     private Texture2D texturaFondoBlanco;
@@ -21,8 +23,8 @@ public class PauseMenuPorCodigo : MonoBehaviour
     {
         // Cargamos los ajustes. Si es la primera vez, se fuerza a 0.5f (50% de brillo)
         volumen = PlayerPrefs.GetFloat("Volumen", 1f);
-        brillo = PlayerPrefs.GetFloat("Brillo", 0.5f); 
-        
+        brillo = PlayerPrefs.GetFloat("Brillo", 0.5f);
+
         AudioListener.volume = volumen;
 
         texturaFondoNegro = new Texture2D(1, 1);
@@ -51,8 +53,8 @@ public class PauseMenuPorCodigo : MonoBehaviour
         juegoPausado = false;
         mostrarOpciones = false;
 
-         Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void PausarJuego()
@@ -68,7 +70,7 @@ public class PauseMenuPorCodigo : MonoBehaviour
         // --- SISTEMA DE BRILLO ---
         if (brillo < 0.5f)
         {
-            float opacidadOscura = (0.5f - brillo) * 2f; 
+            float opacidadOscura = (0.5f - brillo) * 2f;
             GUI.color = new Color(0, 0, 0, opacidadOscura);
             GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), texturaFondoNegro);
         }
@@ -88,9 +90,9 @@ public class PauseMenuPorCodigo : MonoBehaviour
 
         // Asignación de texturas desde el inspector
         if (imagenBotonNormal != null) GUI.skin.button.normal.background = imagenBotonNormal;
-        if (imagenBotonHover != null)  GUI.skin.button.hover.background = imagenBotonHover;
-        if (imagenBotonClick != null)  GUI.skin.button.active.background = imagenBotonClick; 
-        
+        if (imagenBotonHover != null) GUI.skin.button.hover.background = imagenBotonHover;
+        if (imagenBotonClick != null) GUI.skin.button.active.background = imagenBotonClick;
+
         // Fuentes del Menú
         GUI.skin.button.fontSize = 16;
         GUI.skin.button.normal.textColor = Color.white;
@@ -111,17 +113,15 @@ public class PauseMenuPorCodigo : MonoBehaviour
 
     private void DibujarVentanaPausa()
     {
-        // --- CUADRADO GENERAL MÁS GRANDE (Ancho: 380, Alto: 480) ---
         int anchoMenu = 380;
         int altoMenu = 480;
         int x = (Screen.width - anchoMenu) / 2;
         int y = (Screen.height - altoMenu) / 2;
 
-        GUI.Box(new Rect(x, y, anchoMenu, altoMenu), "\nJUEGO PAUSADO"); // \n añade un salto de línea para despegar el título del filo
+        GUI.Box(new Rect(x, y, anchoMenu, altoMenu), "\nJUEGO PAUSADO");
 
-        // --- BOTONES GIGANTES (Ancho: 320, Alto: 65) ---
         if (GUI.Button(new Rect(x + 30, y + 80, 320, 65), "Regresar")) RegresarAlJuego();
-        
+
         if (GUI.Button(new Rect(x + 30, y + 170, 320, 65), "Empezar de Nuevo"))
         {
             Time.timeScale = 1f;
@@ -133,16 +133,12 @@ public class PauseMenuPorCodigo : MonoBehaviour
         if (GUI.Button(new Rect(x + 30, y + 370, 320, 65), "Salir al Menú"))
         {
             Time.timeScale = 1f;
-            
-            // CAMBIO AQUÍ: Carga la escena número 1 (tu menú de inicio)
-            // Si prefieres usar el nombre de la escena, puedes cambiar el 1 por "NombreDeTuEscena"
-            SceneManager.LoadScene(2); 
+            SceneManager.LoadScene(2);
         }
     }
 
     private void DibujarVentanaOpciones()
     {
-        // --- VENTANA DE OPCIONES AMPLIA ---
         int anchoMenu = 420;
         int altoMenu = 400;
         int x = (Screen.width - anchoMenu) / 2;
@@ -171,7 +167,6 @@ public class PauseMenuPorCodigo : MonoBehaviour
             PlayerPrefs.SetFloat("Brillo", brillo);
         }
 
-        // --- BOTÓN VOLVER ---
         if (GUI.Button(new Rect(x + 70, y + 295, 280, 65), "Volver")) mostrarOpciones = false;
     }
 }

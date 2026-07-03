@@ -197,7 +197,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4615,7 +4615,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14542,8 +14542,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1277257, y: 0, z: 0, w: 0.99180955}
-  m_LocalPosition: {x: 57.059, y: 24.95426, z: 1.4235561}
+  m_LocalRotation: {x: 0.12772578, y: -0.0000000014939492, z: 1.923916e-10, w: 0.99180955}
+  m_LocalPosition: {x: -28.34, y: 5.406, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17205,6 +17205,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8992746880881608216, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: -8679921383154817045, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.21334
@@ -17257,10 +17261,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7514480665733779284, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: -5598880206481688683, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: -4461570658292837314, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: -3864421907383310466, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: -17091079601352024, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: 386752301687386777, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
       propertyPath: m_Name
       value: rocksSet1
       objectReference: {fileID: 0}
+    - target: {fileID: 1184523127749604018, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: 2484050902604802894, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: 4454981324198198325, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: 5328734761205273843, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
+    - target: {fileID: 8208956825886896095, guid: 635cdb1307cb23d4ab000bfc3bdde7b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28799,7 +28847,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -29476,7 +29524,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -35016,7 +35064,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2 (7)
@@ -35096,7 +35144,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2 (1)
@@ -38060,7 +38108,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 4921487244822289380, guid: 34a32235575ebad469bca13803a6d421, type: 3}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -41175,7 +41223,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -42339,7 +42387,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2 (3)
@@ -42861,7 +42909,7 @@ PrefabInstance:
     - target: {fileID: 6182300727321667782, guid: c615fb1e478a248448802758d6df3a44, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: d12aa8246cf29394fb6c36d7898a0311, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 6273561715780166740, guid: c615fb1e478a248448802758d6df3a44, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -43725,7 +43773,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2 (2)
@@ -60314,7 +60362,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -66870,7 +66918,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 4921487244822289380, guid: 34a32235575ebad469bca13803a6d421, type: 3}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -75073,7 +75121,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -81164,7 +81212,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2 (4)
@@ -82323,7 +82371,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2
@@ -85905,7 +85953,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2 (8)
@@ -91385,8 +91433,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1955896851}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1277257, y: -2.7768354e-11, z: -1.011637e-12, w: 0.99180955}
-  m_LocalPosition: {x: 57.059, y: 25.589, z: -1}
+  m_LocalRotation: {x: 0.12772577, y: -0.0000000014939491, z: 1.9239114e-10, w: 0.99180955}
+  m_LocalPosition: {x: -28.34, y: 5.406, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -91795,7 +91843,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -92191,7 +92239,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+      objectReference: {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
     - target: {fileID: 919132149155446097, guid: afaf595f80f25c94a88b1fcb7b832c9d, type: 3}
       propertyPath: m_Name
       value: plataformabien2 (9)
@@ -93799,7 +93847,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96076,11 +96124,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 57.059
+      value: -28.34
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 23.603
+      value: 3.42
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: be8b858de1281c94283ef81d65b4cd0e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -101512,7 +101560,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -5095327599200997856, guid: 34a32235575ebad469bca13803a6d421, type: 3}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101748,7 +101796,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 77.08, y: -2.58, z: -2.94}
-  m_LocalScale: {x: 18.198534, y: 1.732, z: -18.553978}
+  m_LocalScale: {x: 20.354185, y: 1.732, z: -18.553978}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1844998835}
@@ -101915,7 +101963,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6a8b3836a9e381e4698cc5d917fb3547, type: 2}
+  - {fileID: 2100000, guid: 377565053d9d94443b33ad4ca2da6378, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
