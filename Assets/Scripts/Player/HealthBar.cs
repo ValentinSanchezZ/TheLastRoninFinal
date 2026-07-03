@@ -6,21 +6,25 @@ using System;
 using UnityEngine.SceneManagement;
 using TheLastRonin.Player;
 
-
 namespace TheLastRonin.UI
 {
-
-
+    // agrege en vez de usar dentro de una escena hice por escena tanto por derrota y victoria 
     public class HealthBarTest : MonoBehaviour
     {
         [Header("Life")]
         [SerializeField] private float maxHealth = 100f;
         [SerializeField] private float currentHealth = 100f;
 
-        [Header("UI")]
+        [Header("UI & Escenas")]
         [SerializeField] private Slider healthSlider;
-        [SerializeField] private string sceneName;
-        [SerializeField] private GameObject losesceen;
+
+        
+        [Tooltip("Escribe el nombre EXACTO de tu escena de Derrota")]
+        [SerializeField] private string escenaDerrota;
+
+        [Tooltip("Escribe el nombre EXACTO de tu escena de Victoria")]
+        [SerializeField] private string escenaVictoria;
+
         [Header("Test")]
         [SerializeField] private float testAmount = 10f;
         [SerializeField] private Animator animator;
@@ -41,20 +45,16 @@ namespace TheLastRonin.UI
             currentHealth = maxHealth;
             UpdateHealthBar();
 
-            // Asignación automática de componentes para evitar errores en el Inspector
             if (playerMovement == null)
             {
                 playerMovement = GetComponent<PlayerMovement>();
             }
 
-            // --- SOLUCIÓN AL ERROR DE ASIGNACIÓN ---
             if (playerRenderer == null)
             {
-                // Busca el SkinnedMeshRenderer en este objeto o en los hijos del personaje
                 playerRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
             }
 
-            // Verificación final de seguridad antes de clonar el material
             if (playerRenderer != null)
             {
                 playerRenderer.material = new Material(playerRenderer.material);
@@ -62,7 +62,7 @@ namespace TheLastRonin.UI
             }
             else
             {
-                Debug.LogError($"[HealthBarTest] No se encontró ningún SkinnedMeshRenderer en {gameObject.name} ni en sus hijos. Por favor, asígnalo manualmente en el Inspector.", this);
+                Debug.LogError($"[HealthBarTest] No se encontró ningún SkinnedMeshRenderer en {gameObject.name} ni en sus hijos.", this);
             }
         }
 
@@ -78,8 +78,10 @@ namespace TheLastRonin.UI
         {
             if (animator != null)
                 animator.SetTrigger("damage");
+
             currentHealth -= amount;
             currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
+
             if (damageVFX != null)
             {
                 damageVFX.Play();
@@ -87,7 +89,6 @@ namespace TheLastRonin.UI
 
             UpdateHealthBar();
 
-            // EVENTO
             OnPlayerDamaged?.Invoke(currentHealth);
 
             if (playerMovement != null)
@@ -95,7 +96,6 @@ namespace TheLastRonin.UI
                 playerMovement.ApplyKnockback(enemyPosition);
             }
 
-            // Solo hace el flash si el renderer existe
             if (playerRenderer != null)
             {
                 StartCoroutine(DamageFlash());
@@ -111,7 +111,6 @@ namespace TheLastRonin.UI
         {
             currentHealth += amount;
             currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
-
             UpdateHealthBar();
         }
 
@@ -127,9 +126,7 @@ namespace TheLastRonin.UI
         IEnumerator DamageFlash()
         {
             playerRenderer.material.color = damageColor;
-
             yield return new WaitForSeconds(0.5f);
-
             playerRenderer.material.color = originalColor;
         }
 
@@ -138,6 +135,7 @@ namespace TheLastRonin.UI
             StartCoroutine(DeathCoroutine());
         }
 
+        // --- CORRUTINA DE MUERTE (LLEVA A DERROTA) ---
         private IEnumerator DeathCoroutine()
         {
             if (animator != null)
@@ -152,14 +150,32 @@ namespace TheLastRonin.UI
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
 
-            if (!string.IsNullOrEmpty(sceneName))
+            if (!string.IsNullOrEmpty(escenaDerrota))
             {
-                // SceneManager.LoadScene(sceneName);
-                losesceen.SetActive(true);
+                Time.timeScale = 1f;
+                SceneManager.LoadScene(escenaDerrota);
             }
             else
             {
-                Debug.LogError("[HealthBarTest] Falta escribir el nombre de la escena (sceneName) en el Inspector para poder reiniciar.");
+                Debug.LogError("[HealthBarTest] Falta el nombre de 'escenaDerrota' en el Inspector.");
+            }
+        }
+
+        // --- FUNCIÓN PÚBLICA PARA GANAR (LLEVA A VICTORIA) ---
+        // Puedes llamar a esta función desde el script del jefe final, un cofre o el NPC de los acertijos
+        public void GanarJuego()
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+
+            if (!string.IsNullOrEmpty(escenaVictoria))
+            {
+                Time.timeScale = 1f;
+                SceneManager.LoadScene(escenaVictoria);
+            }
+            else
+            {
+                Debug.LogError("[HealthBarTest] Falta el nombre de 'escenaVictoria' en el Inspector.");
             }
         }
     }

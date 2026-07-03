@@ -20370,8 +20370,8 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 100
   healthSlider: {fileID: 60325364}
-  sceneName: Nivel
-  losesceen: {fileID: 1606127626}
+  escenaDerrota: Derrota
+  escenaVictoria: Victoria
   testAmount: 10
   animator: {fileID: 561562279}
   playerRenderer: {fileID: 1000824366}
