@@ -15,6 +15,19 @@ namespace TheLastRonin.UI
         [SerializeField] private float maxHealth = 100f;
         [SerializeField] private float currentHealth = 100f;
 
+        // Acceso controlado a la salud para otros sistemas del juego.
+        public float CurrentHealth
+        {
+            get { return currentHealth; }
+            private set { currentHealth = Mathf.Clamp(value, 0f, MaxHealth); }
+        }
+
+        public float MaxHealth
+        {
+            get { return maxHealth; }
+            private set { maxHealth = Mathf.Max(0f, value); }
+        }
+
         [Header("UI & Escenas")]
         [SerializeField] private Slider healthSlider;
 
@@ -79,8 +92,7 @@ namespace TheLastRonin.UI
             if (animator != null)
                 animator.SetTrigger("damage");
 
-            currentHealth -= amount;
-            currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
+            CurrentHealth -= amount;
 
             if (damageVFX != null)
             {
@@ -89,7 +101,7 @@ namespace TheLastRonin.UI
 
             UpdateHealthBar();
 
-            OnPlayerDamaged?.Invoke(currentHealth);
+            OnPlayerDamaged?.Invoke(CurrentHealth);
 
             if (playerMovement != null)
             {
@@ -101,7 +113,7 @@ namespace TheLastRonin.UI
                 StartCoroutine(DamageFlash());
             }
 
-            if (currentHealth <= 0)
+            if (CurrentHealth <= 0)
             {
                 Die();
             }
@@ -109,8 +121,7 @@ namespace TheLastRonin.UI
 
         public void Heal(float amount)
         {
-            currentHealth += amount;
-            currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
+            CurrentHealth += amount;
             UpdateHealthBar();
         }
 
@@ -118,8 +129,8 @@ namespace TheLastRonin.UI
         {
             if (healthSlider != null)
             {
-                healthSlider.maxValue = maxHealth;
-                healthSlider.value = currentHealth;
+                healthSlider.maxValue = MaxHealth;
+                healthSlider.value = CurrentHealth;
             }
         }
 

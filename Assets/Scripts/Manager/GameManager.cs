@@ -5,6 +5,7 @@ using TheLastRonin.Enemies.Core;
 using TheLastRonin.World.Traps;
 using TheLastRonin.UI;
 using TheLastRonin.Enemies.Types;
+using System.Collections.Generic;
 //Hecho por Valentin Sanchez
 
 namespace TheLastRonin.Manager
@@ -13,12 +14,37 @@ namespace TheLastRonin.Manager
 
 public class GameManager : MonoBehaviour
 {
+    // Delegate propio para centralizar los mensajes de progreso de la partida.
+    public delegate void GameMessageHandler(string message);
+
+    // Struct ligero que se guarda por mundo en el diccionario de progreso.
+    [System.Serializable]
+    public struct WorldSessionStats
+    {
+        public int enemiesKilled;
+        public int trapsTriggered;
+
+        public WorldSessionStats(int enemiesKilled, int trapsTriggered)
+        {
+            this.enemiesKilled = enemiesKilled;
+            this.trapsTriggered = trapsTriggered;
+        }
+    }
+
     [SerializeField] private int enemigosMuertos;
 
     [SerializeField] private HealthBarTest playerHealth;
 
+    private readonly Dictionary<WorldType, WorldSessionStats> statsByWorld = new Dictionary<WorldType, WorldSessionStats>();
+    private WorldType activeWorld = WorldType.Terrenal;
+    private GameMessageHandler gameMessage;
+
     private void OnEnable()
     {
+        gameMessage += LogGameMessage;
+        statsByWorld[WorldType.Terrenal] = new WorldSessionStats(0, 0);
+        statsByWorld[WorldType.Espiritual] = new WorldSessionStats(0, 0);
+
         // PLAYER
         playerHealth.OnPlayerDeath += GameOver;
         playerHealth.OnPlayerDamaged += PlayerDamaged;
@@ -38,6 +64,7 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
+        gameMessage -= LogGameMessage;
         playerHealth.OnPlayerDeath -= GameOver;
         playerHealth.OnPlayerDamaged -= PlayerDamaged;
 
@@ -63,23 +90,34 @@ public class GameManager : MonoBehaviour
     void EnemyKilled()
     {
         enemigosMuertos++;
-
-        Debug.Log("Enemigos muertos: " + enemigosMuertos);
+        WorldSessionStats stats = statsByWorld[activeWorld];
+        stats.enemiesKilled++;
+        statsByWorld[activeWorld] = stats;
+        gameMessage?.Invoke("Enemigos muertos: " + enemigosMuertos);
     }
 
     void WorldChanged(WorldType world)
     {
-        Debug.Log("Cambio de mundo: " + world);
+        activeWorld = world;
+        gameMessage?.Invoke("Cambio de mundo: " + world);
     }
 
     void TrapActivated()
     {
-        Debug.Log("Trampa activada");
+        WorldSessionStats stats = statsByWorld[activeWorld];
+        stats.trapsTriggered++;
+        statsByWorld[activeWorld] = stats;
+        gameMessage?.Invoke("Trampa activada");
     }
 
     void ParalizeState(bool active)
     {
-        Debug.Log("Parálisis: " + active);
+        gameMessage?.Invoke("Parálisis: " + active);
+    }
+
+    private void LogGameMessage(string message)
+    {
+        Debug.Log(message);
     }
 }
 }
